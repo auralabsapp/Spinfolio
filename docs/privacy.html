@@ -1,198 +1,275 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spinfolio — Politique de confidentialité</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spinfolio — Politique de confidentialité</title>
+  <meta name="description" content="Politique de confidentialité de Spinfolio : données traitées, cache hors ligne, iCloud, achats et suppression des données.">
+  <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-  :root {
-    --pink: #BB5CE8;
-    --text-secondary: #6b6b70;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    color: #1c1c1e;
-    background: #F5F3F8;
-    display: flex;
-    justify-content: center;
-    padding: 48px 20px;
-  }
-  .card {
-    background: #ffffff;
-    border-radius: 20px;
-    max-width: 640px;
-    width: 100%;
-    padding: 40px 32px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-  }
-  .back-link {
-    text-align: center;
-    margin-bottom: 24px;
-  }
-  .back-link a {
-    color: var(--pink);
-    font-size: 13.5px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .back-link a:hover {
-    text-decoration: underline;
-  }
-  .icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-    display: block;
-    margin: 0 auto 16px;
-  }
-  h1 {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 800;
-    margin: 0 0 4px;
-    letter-spacing: -0.3px;
-  }
-  .updated {
-    text-align: center;
-    color: var(--text-secondary);
-    font-size: 12.5px;
-    margin: 0 0 32px;
-  }
-  h2 {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 24px 0 6px;
-    color: #1c1c1e;
-  }
-  p, li {
-    font-size: 13.5px;
-    line-height: 1.6;
-    color: #3a3a3c;
-  }
-  ul {
-    padding-left: 20px;
-    margin: 8px 0;
-  }
-  li {
-    margin-bottom: 4px;
-  }
-  a {
-    color: var(--pink);
-  }
-  .divider {
-    height: 1px;
-    background: #e5e5ea;
-    margin: 36px 0;
-  }
-  .lang-toggle {
-    text-align: center;
-    margin-bottom: 28px;
-  }
-  .lang-toggle a {
-    font-size: 13px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 4px 10px;
-    border-radius: 6px;
-    background: #f2f2f7;
-    margin: 0 4px;
-  }
-  .lang-toggle a.active {
-    background: var(--pink);
-    color: #fff;
-    font-weight: 600;
-  }
-</style>
+  <style>
+    /* Mêmes jetons que index.html (repris de AppColors.swift / AppTheme.swift) : fond crème en clair,
+       anthracite en sombre, accent Signature. La page suit le réglage « Système » comme l'app. */
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-2: #EFECE6;
+      --ink: #1B1A1E;
+      --ink-2: #5E5B66;
+      --line: rgba(27, 26, 30, .10);
+      --a-light: #9E3DCF;
+      --a-dark: #C96BF7;
+      --accent: var(--a-light);
+      --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+      --serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+      --v1: color-mix(in srgb, var(--accent) 84%, #2a0d4a);
+      --v2: color-mix(in srgb, var(--accent) 60%, #2a0d4a);
+      --v3: color-mix(in srgb, var(--accent) 34%, #1f0840);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141316;
+        --surface: #1E1C22;
+        --surface-2: #26232C;
+        --ink: #F3F1F6;
+        --ink-2: #A9A5B3;
+        --line: rgba(255, 255, 255, .10);
+        --accent: var(--a-dark);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+    .narrow { width: min(760px, 100% - 40px); margin-inline: auto; }
+    h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; padding: 15px 28px; border-radius: 999px; background: var(--accent); color: #fff; box-shadow: 0 14px 34px -14px var(--accent); transition: transform .2s; }
+    .btn:hover { transform: translateY(-2px); text-decoration: none; }
+
+    /* Fond violet (en-tête et pied de page), comme les sections violettes du site */
+    .on-violet { --ink: #fff; --ink-2: rgba(255, 255, 255, .86); --line: rgba(255, 255, 255, .22); --accent: #EDC9FF; color: var(--ink); }
+    .g-orchid { background: radial-gradient(900px 600px at 88% 8%, rgba(236, 160, 255, .38), transparent 62%), radial-gradient(800px 600px at 4% 96%, rgba(120, 60, 210, .5), transparent 60%), linear-gradient(162deg, var(--v1) 0%, var(--v2) 52%, var(--v3) 100%); }
+    .g-aube { background: radial-gradient(800px 600px at 96% 4%, rgba(255, 190, 232, .32), transparent 60%), linear-gradient(48deg, var(--v3) 0%, var(--v2) 46%, var(--v1) 100%); }
+
+    /* Navigation (identique au site) */
+    nav.top { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand:hover { text-decoration: none; }
+    nav.top .side { display: flex; align-items: center; gap: 22px; font-size: .92rem; }
+    nav.top .side > a:not(.btn) { color: var(--ink-2); }
+    nav.top .side > a:not(.btn):hover { color: var(--ink); text-decoration: none; }
+    nav.top .btn { padding: 9px 18px; font-size: .9rem; }
+    @media (max-width: 560px) { nav.top .side > a:not(.btn) { display: none; } }
+
+    /* En-tête de page */
+    .page-head { padding: 64px 0 72px; text-align: center; }
+    .page-head .updated { margin-top: 14px; color: var(--ink-2); font-size: .95rem; }
+
+    /* Choix de la langue : même pastille que le sélecteur d'affichage du site */
+    .tabs { display: inline-flex; background: rgba(255, 255, 255, .12); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-top: 26px; }
+    .tabs a { font-weight: 600; font-size: .92rem; color: var(--ink-2); padding: 8px 20px; border-radius: 999px; }
+    /* Simples ancres vers chaque version : aucune n'est « sélectionnée », le survol suffit */
+    .tabs a:hover { background: #fff; color: #4A1D78; text-decoration: none; }
+
+    /* Texte de la politique */
+    main { padding: 56px 0 90px; }
+    .lang-block + .lang-block { margin-top: 70px; }
+    .lang-block > .intro { font-size: 1.08rem; color: var(--ink-2); margin-bottom: 26px; }
+    .lang-block > .eyebrow { margin-bottom: 8px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px; }
+    .card + .card { margin-top: 14px; }
+    .card h2 { font-size: 1.4rem; margin-bottom: 10px; display: flex; align-items: baseline; gap: 12px; }
+    .card h2 .num { font-family: var(--sans); font-size: .78rem; font-weight: 800; letter-spacing: .08em; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; flex: none; transform: translateY(-2px); }
+    .card p, .card li { color: var(--ink-2); }
+    .card p + p { margin-top: 10px; }
+    .card strong { color: var(--ink); }
+    /* Puces du site (cercle coché à l'accent) */
+    .ticks { list-style: none; display: grid; gap: 10px; margin-top: 4px; }
+    .ticks li { position: relative; padding-left: 30px; }
+    .ticks li::before { content: ""; position: absolute; left: 0; top: .45em; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+    .ticks li::after { content: ""; position: absolute; left: 5px; top: calc(.45em + 4px); width: 6px; height: 3px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+    .note { margin-top: 14px; font-size: .94rem; color: var(--ink); background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; }
+
+    /* Pied de page (identique au site) */
+    footer { padding: 60px 0 70px; color: var(--ink-2); font-size: .9rem; text-align: center; }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 20px; }
+    footer p { max-width: 52em; margin: 8px auto 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <div class="card">
-    <div class="back-link">
-      <a href="index.html">← Retour au site Spinfolio</a>
-    </div>
 
-    <img class="icon" src="app-icon.png" alt="Spinfolio">
-
-    <div class="lang-toggle">
-      <a href="#fr" class="active">Français</a>
-      <a href="#en">English</a>
-    </div>
-
-    <div class="lang-block" id="fr">
-      <h1>Spinfolio</h1>
-      <p class="updated">Politique de confidentialité — dernière mise à jour : 28 septembre 2026</p>
-      <p>Cette politique décrit les données traitées par l'application Spinfolio et la façon dont elles sont utilisées.</p>
-
-      <h2>1. Compte Discogs</h2>
-      <p>Spinfolio se connecte à votre compte Discogs via le protocole officiel OAuth pour accéder à votre collection, votre wantlist et votre profil public. Le jeton d'authentification est stocké de manière sécurisée et chiffrée dans le Trousseau d'accès iCloud (Keychain) de votre appareil. Spinfolio n'a jamais accès à votre mot de passe Discogs.</p>
-
-      <h2>2. Données de collection</h2>
-      <p>Les données de votre collection (albums, notes, tags, prix d'achat que vous saisissez) sont mises en cache localement sur votre appareil pour permettre la consultation hors-ligne. Avec un compte Premium, certaines données (tags, journal d'écoutes, préférences, personnalisations de tri) sont synchronisées entre vos appareils via iCloud (CloudKit d'Apple) — elles restent liées à votre identifiant Apple et ne sont jamais transmises à Spinfolio ni à aucun tiers.</p>
-
-      <h2>3. Achats et abonnements</h2>
-      <p>Les achats d'abonnements Premium sont gérés intégralement par Apple via StoreKit. Spinfolio ne reçoit ni ne stocke aucune coordonnée bancaire — nous recevons uniquement la confirmation qu'un abonnement est actif.</p>
-
-      <h2>4. Notifications</h2>
-      <p>Si vous activez les alertes de prix sur votre wantlist, des notifications locales sont programmées directement sur votre appareil. Aucune donnée n'est transmise à un serveur pour déclencher ces notifications.</p>
-
-      <h2>5. Ce que nous ne faisons pas</h2>
-      <ul>
-        <li>Aucun outil d'analyse ou de pistage publicitaire tiers (pas de Firebase, pas de SDK publicitaire)</li>
-        <li>Aucune revente ni partage de vos données avec des tiers</li>
-        <li>Aucune collecte de données superflue</li>
-      </ul>
-
-      <h2>6. Suppression de vos données</h2>
-      <p>Vous pouvez à tout moment déconnecter votre compte Discogs depuis les réglages de l'application, ce qui supprime le jeton stocké en local. La suppression de l'application entraîne l'effacement de l'ensemble des données en cache sur l'appareil. Pour toute question ou demande de suppression des données synchronisées via iCloud, contactez-nous à l'adresse ci-dessous.</p>
-
-      <h2>7. Enfants</h2>
-      <p>Spinfolio ne s'adresse pas aux enfants de moins de 13 ans et ne collecte sciemment aucune donnée les concernant.</p>
-
-      <h2>8. Contact</h2>
-      <p>Pour toute question relative à cette politique, contactez-nous à <a href="mailto:auralabs.apps@gmail.com">auralabs.apps@gmail.com</a>.</p>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="lang-block" id="en">
-      <h1 style="margin-top:0">Spinfolio</h1>
-      <p class="updated">Privacy Policy — last updated: September 28, 2026</p>
-      <p>This policy describes the data handled by the Spinfolio app and how it is used.</p>
-
-      <h2>1. Discogs account</h2>
-      <p>Spinfolio connects to your Discogs account via OAuth to access your collection, wantlist, and public profile. The authentication token is stored encrypted in your device's iCloud Keychain. Spinfolio never has access to your Discogs password.</p>
-
-      <h2>2. Collection data</h2>
-      <p>Your collection data (albums, notes, tags, purchase prices you enter) is cached locally on your device to enable offline browsing. With a Premium account, some data (tags, listening log, preferences, sort customizations) is synced across your devices via iCloud (Apple's CloudKit) — it stays tied to your Apple ID and is never transmitted to Spinfolio or any third party.</p>
-
-      <h2>3. Purchases and subscriptions</h2>
-      <p>Premium subscription purchases are handled entirely by Apple through StoreKit. Spinfolio never receives or stores any payment information (card numbers, etc.) — we only receive confirmation that a subscription is active.</p>
-
-      <h2>4. Notifications</h2>
-      <p>If you enable price alerts on your wantlist, local notifications are scheduled directly on your device. No data is sent to a server to trigger these notifications.</p>
-
-      <h2>5. What we don't do</h2>
-      <ul>
-        <li>No third-party analytics or advertising tracking tools (no Firebase, no ad SDKs)</li>
-        <li>No selling or sharing of your data with third parties</li>
-        <li>No data collection beyond what's needed for the app to function</li>
-      </ul>
-
-      <h2>6. Deleting your data</h2>
-      <p>You can disconnect your Discogs account at any time from the app's settings, which removes the locally stored token. Deleting the app removes all data cached on the device. For any question or request to delete data synced via iCloud, contact us at the address below.</p>
-
-      <h2>7. Children</h2>
-      <p>Spinfolio is not directed at children under 13 and does not knowingly collect data about them.</p>
-
-      <h2>8. Contact</h2>
-      <p>For any question about this policy, contact us at <a href="mailto:auralabs.apps@gmail.com">auralabs.apps@gmail.com</a>.</p>
+<nav class="top" aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icone.png" alt="" width="32" height="32">Spinfolio</a>
+    <div class="side">
+      <a href="index.html#guide">Guide</a>
+      <a href="support.html">Assistance</a>
+      <a class="btn" href="https://apps.apple.com">App Store</a>
     </div>
   </div>
+</nav>
+
+<header class="page-head on-violet g-orchid">
+  <div class="narrow">
+    <span class="eyebrow">Confidentialité · Privacy</span>
+    <h1>Politique de confidentialité</h1>
+    <p class="updated">Dernière mise à jour : 20 novembre 2026</p>
+    <nav class="tabs" aria-label="Langue · Language">
+      <a href="#fr" hreflang="fr">Français</a>
+      <a href="#en" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="narrow">
+
+    <article class="lang-block" id="fr">
+      <p class="intro">Cette politique décrit les données traitées par l'application Spinfolio et la façon dont elles sont utilisées.</p>
+
+      <section class="card">
+        <h2><span class="num">1</span>Compte Discogs</h2>
+        <p>Spinfolio se connecte à votre compte Discogs via le protocole officiel OAuth pour accéder à votre collection, votre wantlist et votre profil public. Le jeton d'authentification est stocké de manière sécurisée et chiffrée dans le Trousseau d'accès iCloud (Keychain) de votre appareil. Spinfolio n'a jamais accès à votre mot de passe Discogs.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span>Données de collection</h2>
+        <p>Une copie de votre collection et de votre wantlist Discogs (albums, dossiers, cotes, pochettes) est conservée sur votre appareil pour permettre la consultation hors ligne. Cette copie ne quitte pas l'appareil et est effacée automatiquement :</p>
+        <ul class="ticks">
+          <li>si elle n'a pas été actualisée depuis <strong>30 jours</strong> ;</li>
+          <li>dès que vous vous <strong>déconnectez</strong> de votre compte Discogs.</li>
+        </ul>
+        <p>Elle est retéléchargée depuis Discogs à la connexion suivante. Les informations que vous saisissez vous-même dans Spinfolio (tags, notes, écoutes, photos de vos exemplaires) ne sont pas concernées par cet effacement : elles restent sur l'appareil, rattachées à votre compte.</p>
+        <p>Avec Spinfolio Deluxe, certaines données (tags, journal d'écoutes, préférences, personnalisations de tri) sont synchronisées entre vos appareils via iCloud (CloudKit d'Apple) — elles restent liées à votre identifiant Apple et ne sont jamais transmises à Spinfolio ni à aucun tiers.</p>
+        <p>Pour les alertes de prix de la wantlist, seuls vos réglages (disque suivi, seuil, devise) et le dernier prix notifié partent dans iCloud. Les données Discogs de l'alerte (titre, artiste, pochette, chiffres du marché) restent sur l'appareil ; les chiffres du marché sont effacés s'ils n'ont pas été vérifiés depuis 30 jours.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span>Achats et abonnements</h2>
+        <p>Les achats de Spinfolio Deluxe sont gérés intégralement par Apple via StoreKit. Spinfolio ne reçoit ni ne stocke aucune coordonnée bancaire — nous recevons uniquement la confirmation qu'un abonnement est actif.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span>Notifications</h2>
+        <p>Si vous activez les alertes de prix sur votre wantlist, des notifications locales sont programmées directement sur votre appareil. Aucune donnée n'est transmise à un serveur pour déclencher ces notifications.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">5</span>Ce que nous ne faisons pas</h2>
+        <ul class="ticks">
+          <li>Aucun outil d'analyse ou de pistage publicitaire tiers (pas de Firebase, pas de SDK publicitaire)</li>
+          <li>Aucune revente ni partage de vos données avec des tiers</li>
+          <li>Aucune collecte de données superflue</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">6</span>Suppression de vos données</h2>
+        <p>Vous pouvez à tout moment déconnecter votre compte Discogs depuis les réglages de l'application : le jeton stocké en local et la copie Discogs en cache (collection, wantlist, pochettes) sont alors supprimés. Vos tags, notes et écoutes restent sur l'appareil et réapparaissent si vous vous reconnectez avec le même compte.</p>
+        <p>Pour tout effacer, utilisez <strong>Réglages › Supprimer mon compte… › Effacer les données de l'app…</strong> : vos tags, notes, écoutes, photos, alertes et préférences sont supprimés définitivement, sur l'appareil et sur iCloud, puis vous êtes déconnecté. Le même menu permet de lancer la suppression de votre compte sur Discogs.com, qui est géré par Discogs.</p>
+        <p>La suppression de l'application entraîne l'effacement de l'ensemble des données présentes sur l'appareil ; les données synchronisées via iCloud ne sont effacées qu'avec l'option ci-dessus.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">7</span>Enfants</h2>
+        <p>Spinfolio ne s'adresse pas aux enfants de moins de 13 ans et ne collecte sciemment aucune donnée les concernant.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">8</span>Contact</h2>
+        <p>Pour toute question relative à cette politique, contactez-nous à <a href="mailto:auralabs.apps@gmail.com">auralabs.apps@gmail.com</a>.</p>
+      </section>
+    </article>
+
+    <article class="lang-block" id="en" lang="en">
+      <span class="eyebrow">English</span>
+      <p class="intro">This policy describes the data handled by the Spinfolio app and how it is used. Last updated: November 20, 2026.</p>
+
+      <section class="card">
+        <h2><span class="num">1</span>Discogs account</h2>
+        <p>Spinfolio connects to your Discogs account via OAuth to access your collection, wantlist, and public profile. The authentication token is stored encrypted in your device's iCloud Keychain. Spinfolio never has access to your Discogs password.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">2</span>Collection data</h2>
+        <p>A copy of your Discogs collection and wantlist (albums, folders, values, cover art) is kept on your device to enable offline browsing. This copy never leaves the device and is erased automatically:</p>
+        <ul class="ticks">
+          <li>if it has not been refreshed for <strong>30 days</strong>;</li>
+          <li>as soon as you <strong>sign out</strong> of your Discogs account.</li>
+        </ul>
+        <p>It is downloaded again from Discogs the next time you sign in. The information you enter yourself in Spinfolio (tags, notes, plays, photos of your copies) is not affected: it stays on the device, tied to your account.</p>
+        <p>With Spinfolio Deluxe, some data (tags, listening log, preferences, sort customizations) is synced across your devices via iCloud (Apple's CloudKit) — it stays tied to your Apple ID and is never transmitted to Spinfolio or any third party.</p>
+        <p>For wantlist price alerts, only your settings (tracked release, threshold, currency) and the last notified price go to iCloud. The alert's Discogs data (title, artist, cover art, market figures) stays on the device; market figures are erased if they have not been checked for 30 days.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">3</span>Purchases and subscriptions</h2>
+        <p>Spinfolio Deluxe purchases are handled entirely by Apple through StoreKit. Spinfolio never receives or stores any payment information (card numbers, etc.) — we only receive confirmation that a subscription is active.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">4</span>Notifications</h2>
+        <p>If you enable price alerts on your wantlist, local notifications are scheduled directly on your device. No data is sent to a server to trigger these notifications.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">5</span>What we don't do</h2>
+        <ul class="ticks">
+          <li>No third-party analytics or advertising tracking tools (no Firebase, no ad SDKs)</li>
+          <li>No selling or sharing of your data with third parties</li>
+          <li>No data collection beyond what's needed for the app to function</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">6</span>Deleting your data</h2>
+        <p>You can sign out of your Discogs account at any time from the app's settings: the locally stored token and the cached Discogs copy (collection, wantlist, cover art) are then removed. Your tags, notes, and plays stay on the device and come back if you sign in again with the same account.</p>
+        <p>To erase everything, use <strong>Settings › Delete My Account… › Erase app data…</strong>: your tags, notes, plays, photos, alerts, and preferences are permanently deleted, on the device and in iCloud, and you are signed out. The same menu lets you start deleting your account on Discogs.com, which is managed by Discogs.</p>
+        <p>Deleting the app removes all data stored on the device; data synced via iCloud is only erased with the option above.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">7</span>Children</h2>
+        <p>Spinfolio is not directed at children under 13 and does not knowingly collect data about them.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="num">8</span>Contact</h2>
+        <p>For any question about this policy, contact us at <a href="mailto:auralabs.apps@gmail.com">auralabs.apps@gmail.com</a>.</p>
+      </section>
+    </article>
+
+  </div>
+</main>
+
+<footer class="on-violet g-aube">
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">Politique de confidentialité</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation (EULA)</a>
+      <a href="support.html">Assistance</a>
+      <a href="mailto:auralabs.apps@gmail.com">Contact</a>
+    </div>
+    <p>Spinfolio utilise l'API publique de Discogs mais n'est ni affilié à ni approuvé par Discogs. Discogs est une marque de Zink Media, LLC. Apple Music est une marque d'Apple Inc.</p>
+    <p>© 2026 Spinfolio. Tous droits réservés.</p>
+  </div>
+</footer>
+
 </body>
 </html>
