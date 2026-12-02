@@ -159,6 +159,7 @@
     .hero .g2 { width: 380px; height: 380px; background: #FF9BDD; opacity: .26; bottom: -120px; left: -80px; }
     .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
     .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero .eyebrow { text-wrap: balance; } /* sur deux lignes au téléphone : pas de mot seul sur la seconde */
     .hero .lead { margin: 22px 0 32px; }
     .hero .cta { display: flex; flex-wrap: wrap; gap: 14px; }
     .hero .meta { margin-top: 20px; font-size: .88rem; color: var(--ink-2); }
@@ -426,7 +427,7 @@
   <div class="glow g1"></div><div class="glow g2"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow">Vinyles · CD · Cassettes</span>
+      <span class="eyebrow">L'app iPhone pour cataloguer tes vinyles, CD et cassettes</span>
       <h1>Ta discothèque, <em>à portée de main.</em></h1>
       <p class="lead">Spinfolio est le carnet de collection des passionnés. Scanne, classe et retrouve chaque album en quelques secondes, avec ta collection et ta wantlist synchronisées avec Discogs. Et il se souvient pour toi&nbsp;: l'album oublié au fond du bac, celui que tu n'as pas posé sur la platine depuis un an, c'est lui qui te le remet sous les yeux.</p>
       <div class="cta">
@@ -437,9 +438,9 @@
     </div>
     <div class="stage" aria-hidden="true">
       <div class="vinyl" data-speed="0.02"><img id="vinyl-img" src="assets/vinyle.webp" alt="" width="640" height="640"></div>
-      <div class="phone p-left single" data-speed="-0.06"><div class="screen"><img src="assets/accueil.webp" alt="" width="720" height="1565"></div></div>
-      <div class="phone p-main single" data-speed="0.03"><div class="screen"><img src="assets/bac.webp" alt="" width="720" height="1565" fetchpriority="high"></div></div>
-      <div class="phone p-right single" data-speed="0.07"><div class="screen"><img src="assets/mosaique.webp" alt="" width="720" height="1565"></div></div>
+      <div class="phone p-left single" data-speed="-0.06"><div class="screen"><img src="assets/accueil.webp" alt="Accueil de Spinfolio, « Aujourd'hui » : compteurs d'albums, de wantlist et d'artistes, « Le savais-tu ? », raccourcis et étagères" width="720" height="1565"></div></div>
+      <div class="phone p-main single" data-speed="0.03"><div class="screen"><img src="assets/bac.webp" alt="Collection en affichage « bac » : les albums alignés comme chez le disquaire, Californication des Red Hot Chili Peppers devant, index A-Z" width="720" height="1565" fetchpriority="high"></div></div>
+      <div class="phone p-right single" data-speed="0.07"><div class="screen"><img src="assets/mosaique.webp" alt="Collection en mosaïque triée par année : pochettes des albums de 2026 et 2025, index des années" width="720" height="1565"></div></div>
     </div>
   </div>
 </header>
@@ -493,10 +494,10 @@
     <div class="shot reveal">
       <div class="phone" id="modes" style="--w:310px" role="img" aria-label="Aperçu de la collection dans l'affichage choisi">
         <div class="screen">
-          <img class="on" data-id="liste-claire" src="assets/liste-claire.webp" alt="" width="720" height="1565" loading="lazy">
-          <img data-id="mosaique" src="assets/mosaique.webp" alt="" width="720" height="1565" loading="lazy">
-          <img data-id="carrousel" src="assets/carrousel.webp" alt="" width="720" height="1565" loading="lazy">
-          <img data-id="bac" src="assets/bac.webp" alt="" width="720" height="1565" loading="lazy">
+          <img class="on" data-id="liste-claire" src="assets/liste-claire.webp" alt="Collection en liste triée par date d'acquisition : albums de novembre et octobre 2026 avec format, année et label" width="720" height="1565" loading="lazy">
+          <img data-id="mosaique" src="assets/mosaique.webp" alt="Collection en mosaïque triée par année : pochettes des albums de 2026 et 2025, index des années" width="720" height="1565" loading="lazy">
+          <img data-id="carrousel" src="assets/carrousel.webp" alt="Collection en carrousel : OK Computer de Radiohead au centre, pochettes voisines et index A-Z" width="720" height="1565" loading="lazy">
+          <img data-id="bac" src="assets/bac.webp" alt="Collection en affichage « bac » : les albums alignés comme chez le disquaire, Californication des Red Hot Chili Peppers devant, index A-Z" width="720" height="1565" loading="lazy">
         </div>
       </div>
     </div>
@@ -776,19 +777,19 @@
         </article>
       </div>
       <div class="sticky" aria-hidden="true">
-        <div class="phone phone-2 single"><div class="screen"><img src="assets/exemplaire-photos.webp" alt="" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone phone-2 single"><div class="screen"><img src="assets/exemplaire-photos.webp" alt="Carnet d'un exemplaire de Moon Safari (Air) : trois photos, étagère de rangement, tag « Vinyle couleur » et note personnelle" width="720" height="1565" loading="lazy"></div></div>
         <div class="phone" id="premium-phone">
           <div class="screen">
-            <img class="on" data-id="cote" src="assets/cote.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="histoire" src="assets/exemplaire.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="exemplaires" src="assets/stats-exemplaires.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="carte" src="assets/stats-origines.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="valeur" src="assets/stats-cote.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="etageres" src="assets/etageres.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="rangement" src="assets/rangement.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="palmares" src="assets/palmares.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="ressortir" src="assets/ecoutes-a-ressortir.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="wantlist" src="assets/alerte.webp" alt="" width="720" height="1565" loading="lazy">
+            <img class="on" data-id="cote" src="assets/cote.webp" alt="Carnet d'un exemplaire de Fallen (Evanescence) : prix payé, cote Discogs et plus-value, lieu et date d'achat, dédicace" width="720" height="1565" loading="lazy">
+            <img data-id="histoire" src="assets/exemplaire.webp" alt="Suivi d'un exemplaire : état du support et de la pochette, écoutes sur platine, prêt, nettoyage et protections" width="720" height="1565" loading="lazy">
+            <img data-id="exemplaires" src="assets/stats-exemplaires.webp" alt="Statistiques « Mes exemplaires » : état des albums, provenance (en ligne, disquaire, cadeau…) et lieux d'achat favoris" width="720" height="1565" loading="lazy">
+            <img data-id="carte" src="assets/stats-origines.webp" alt="Statistiques « Mes goûts » : carte du monde de l'origine des artistes de la collection et classement par pays" width="720" height="1565" loading="lazy">
+            <img data-id="valeur" src="assets/stats-cote.webp" alt="Statistiques « Ma cote » : somme investie, cote de la collection et plus-value, estimations minimum, médiane et maximum" width="720" height="1565" loading="lazy">
+            <img data-id="etageres" src="assets/etageres.webp" alt="« Mes étagères » : étagères regroupées par lieu (Chez moi, Cave) avec le nombre d'albums de chacune" width="720" height="1565" loading="lazy">
+            <img data-id="rangement" src="assets/rangement.webp" alt="Guide de rangement : position de l'album sur l'étagère, albums voisins à gauche et à droite, méthode de classement" width="720" height="1565" loading="lazy">
+            <img data-id="palmares" src="assets/palmares.webp" alt="Statistiques « Mes écoutes » : albums les plus écoutés sur platine et podium de l'année" width="720" height="1565" loading="lazy">
+            <img data-id="ressortir" src="assets/ecoutes-a-ressortir.webp" alt="Statistiques « Mes écoutes » : écoutes par mois, albums jamais écoutés ou à redécouvrir, vinyles à nettoyer en priorité" width="720" height="1565" loading="lazy">
+            <img data-id="wantlist" src="assets/alerte.webp" alt="Feuille d'alerte de prix : seuil maximum, jauge et raccourcis de réduction" width="720" height="1565" loading="lazy">
           </div>
         </div>
       </div>
