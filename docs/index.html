@@ -6,7 +6,7 @@
   <title>Spinfolio — Le carnet de collection des passionnés de vinyles, CD et cassettes</title>
   <meta name="description" content="Spinfolio : scanne, classe et retrouve chaque album de ta discothèque. Collection et wantlist synchronisées avec Discogs, quatre affichages, écoute sur platine, et Spinfolio Deluxe pour aller plus loin.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="Spinfolio — Ta discothèque, en un coup d'œil">
+  <meta property="og:title" content="Spinfolio — Ta discothèque, à portée de main">
   <meta property="og:description" content="Le carnet de collection des passionnés de vinyles, CD et cassettes, synchronisé avec Discogs.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/icone.png">
@@ -155,6 +155,10 @@
     .tabs button { font: inherit; font-weight: 600; font-size: .92rem; border: 0; background: transparent; color: var(--ink-2); padding: 9px 20px; border-radius: 999px; cursor: pointer; transition: .2s; }
     .tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
     /* Quatre boutons : sur un petit téléphone, ils ne tiendraient pas sur une ligne avec le rembourrage large */
+    .tabs.multi { flex-wrap: wrap; justify-content: center; border-radius: 26px; max-width: 100%; }
+    .chapters > .chapter { display: none; }
+    .chapters > .chapter.on { display: block; }
+    .chapter-text { max-width: 40em; margin: 0 auto 30px; text-align: center; color: var(--ink-2); font-size: 1.05rem; }
     @media (max-width: 480px) { .tabs button { padding: 9px 13px; font-size: .88rem; } }
 
 
@@ -365,6 +369,7 @@
   <div class="wrap">
     <a class="brand" href="#decouvrir"><img src="assets/icone.png" alt="" width="32" height="32">Spinfolio</a>
     <ul>
+      <li><a href="#accueil">Accueil</a></li>
       <li><a href="#collection">Collection</a></li>
       <li><a href="#platine">Écoute</a></li>
       <li><a href="#gratuit">Gratuit</a></li>
@@ -382,8 +387,8 @@
   <div class="wrap">
     <div>
       <span class="eyebrow">Vinyles · CD · Cassettes</span>
-      <h1>Ta discothèque, <em>en un coup d'œil.</em></h1>
-      <p class="lead">Spinfolio est le carnet de collection des passionnés. Scanne, classe et retrouve chaque album en quelques secondes, avec ta collection et ta wantlist synchronisées avec Discogs.</p>
+      <h1>Ta discothèque, <em>à portée de main.</em></h1>
+      <p class="lead">Spinfolio est le carnet de collection des passionnés. Scanne, classe et retrouve chaque album en quelques secondes, avec ta collection et ta wantlist synchronisées avec Discogs. Et il se souvient pour toi&nbsp;: l'album oublié au fond du bac, celui que tu n'as pas posé sur la platine depuis un an, c'est lui qui te le remet sous les yeux.</p>
       <div class="cta">
         <a class="btn" href="https://apps.apple.com">Télécharger sur l'App Store</a>
         <a class="btn ghost" href="#premium">Découvrir Spinfolio Deluxe</a>
@@ -392,12 +397,36 @@
     </div>
     <div class="stage" aria-hidden="true">
       <div class="vinyl" data-speed="0.02"><img id="vinyl-img" src="assets/vinyle.webp" alt="" width="640" height="640"></div>
-      <div class="phone p-left single" data-speed="-0.06"><div class="screen"><img src="assets/mosaique.webp" alt="" width="720" height="1565"></div></div>
+      <div class="phone p-left single" data-speed="-0.06"><div class="screen"><img src="assets/accueil.webp" alt="" width="720" height="1565"></div></div>
       <div class="phone p-main single" data-speed="0.03"><div class="screen"><img src="assets/bac.webp" alt="" width="720" height="1565" fetchpriority="high"></div></div>
-      <div class="phone p-right single" data-speed="0.07"><div class="screen"><img src="assets/carrousel.webp" alt="" width="720" height="1565"></div></div>
+      <div class="phone p-right single" data-speed="0.07"><div class="screen"><img src="assets/mosaique.webp" alt="" width="720" height="1565"></div></div>
     </div>
   </div>
 </header>
+
+<section class="block t-brume" id="accueil">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Accueil</span>
+      <h2>Ta collection pense à toi.</h2>
+      <p class="lead">Quand on possède des centaines d'albums, certains finissent par s'oublier. Chaque jour, l'Accueil t'en remet un sous les yeux&nbsp;: Spinfolio n'est pas seulement le catalogue de ce que tu as, c'est un compagnon qui s'en souvient pour toi.</p>
+    </div>
+    <div class="shot trio reveal">
+      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/accueil.webp" alt="Accueil de Spinfolio, « Aujourd'hui » : compteurs d'albums, de wantlist et d'artistes, « Le savais-tu ? », raccourcis et étagères" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/accueil-suite.webp" alt="Accueil, suite : un album à redécouvrir aujourd'hui, les arrivages des douze derniers mois et un souvenir « Ce jour-là »" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/en-chiffres.webp" alt="Accueil, « En chiffres » : tes grades et les cinq chapitres de tes statistiques" width="720" height="1565" loading="lazy"></div></div>
+    </div>
+    <ul class="ticks" style="max-width:38em;margin:34px auto 0">
+      <li><strong>À redécouvrir</strong><span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span>&nbsp;: un album à ressortir aujourd'hui, tiré surtout parmi ceux que tu as le moins écoutés, avec un bouton pour le poser tout de suite sur la platine.</li>
+      <li><strong>Ce jour-là</strong>&nbsp;: un souvenir de ta collection, comme le jour où tu as ajouté ton premier album d'un artiste que tu aimes encore. Les souvenirs d'ajout sont gratuits&nbsp;; les autres (premier vinyle, grosse journée d'achats, écoutes) sont dans Deluxe.</li>
+      <li><strong>Le savais-tu&nbsp;?</strong>&nbsp;: un chiffre ou une anecdote sur ta collection, avec les pochettes concernées, et des anecdotes en plus sur tes artistes avec Deluxe.</li>
+      <li><strong>Arrivages</strong>&nbsp;: ce qui est entré chez toi ces douze derniers mois, et tes derniers ajouts.</li>
+      <li><strong>Tes étagères</strong><span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span>&nbsp;: un aperçu de chacune, avec les pochettes qui s'y trouvent.</li>
+      <li><strong>En chiffres</strong>&nbsp;: tes grades, et <a href="#stats">cinq chapitres</a> pour lire ta collection, du plus simple au plus fin.</li>
+      <li><strong>Le widget « Album du jour »</strong>&nbsp;: le même tirage, sur l'écran d'accueil de ton iPhone, gratuit.</li>
+    </ul>
+  </div>
+</section>
 
 
 <section class="block t-lilas" id="collection">
@@ -405,7 +434,7 @@
     <div class="text reveal">
       <span class="eyebrow">Collection &amp; wantlist</span>
       <h2>Quatre façons de feuilleter tes albums.</h2>
-      <p>Ta collection et ta wantlist Discogs, toujours à portée de main. Choisis l'affichage qui te parle : le choix est retenu séparément pour chacune.</p>
+      <p>Ta collection et ta wantlist Discogs, toujours avec toi. Choisis l'affichage qui te parle : le choix est retenu séparément pour chacune.</p>
       <div class="tabs" role="group" aria-label="Mode d'affichage">
         <button type="button" data-shot="liste-claire" aria-pressed="true">Liste</button>
         <button type="button" data-shot="mosaique" aria-pressed="false">Mosaïque</button>
@@ -414,7 +443,7 @@
       </div>
       <ul class="ticks">
         <li>Le bac : tes disques rangés comme chez le disquaire, tu glisses pour faire basculer celui de devant et découvrir le suivant</li>
-        <li>Neuf tris dans les deux sens, plus le tri « Meuble » avec Deluxe, et une barre pour sauter à une lettre ou à une année</li>
+        <li>Neuf tris dans les deux sens, plus le tri « Rangement » avec Deluxe, et une barre pour sauter à une lettre ou à une année</li>
         <li>Recherche, filtres par dossier, tag ou support, qui se cumulent</li>
         <li>Plusieurs exemplaires d'un même album, chacun avec son dossier et ses champs Discogs</li>
         <li>Un bouton « Album au hasard » pour ne plus jamais hésiter</li>
@@ -441,13 +470,34 @@
       <p>Toutes les informations de l'édition viennent de Discogs : titres, crédits, label, pays, année, format et infos de pressage, avec les photos et les vidéos. En haut de la fiche, ton exemplaire ; juste en dessous, « L'album » réunit son rangement, tes écoutes et ta note.</p>
       <ul class="ticks">
         <li>L'édition exacte que tu possèdes, avec ses données Discogs, pas une fiche générique</li>
-        <li>« Mon exemplaire » en tête de fiche : dossier, date d'ajout et plus-value</li>
+        <li>« Mon exemplaire » en tête de fiche&nbsp;: état, date d'ajout, plus-value et tags</li>
         <li>« L'album » en tuiles : où le ranger (Deluxe), tes écoutes lancées d'un geste et ta note sur 5 étoiles</li>
       </ul>
     </div>
     <div class="shot duo reveal">
       <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/fiche.webp" alt="Fiche d'un album dans Spinfolio : pochette, « Mon exemplaire » avec sa plus-value, puis la section « L'album » avec le rangement, les écoutes et la note" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/fiche-edition.webp" alt="Fiche d'un album, onglet « Sur Discogs » : genres, format, pays, date de sortie, label et référence, album original, note, prix de vente, nombre de possesseurs et de souhaits" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/fiche-edition.webp" alt="Fiche d'un album, partie « Sur Discogs » : genres, format, pays, date de sortie, label et référence, album original, note, prix de vente, nombre de possesseurs et de souhaits" width="720" height="1565" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block t-brume" id="artiste">
+  <div class="wrap split">
+    <div class="text reveal">
+      <span class="eyebrow">Artistes</span>
+      <h2>Chaque artiste a sa page.</h2>
+      <p>Touche un nom, où que tu sois dans l'app&nbsp;: tu retrouves ce que tu possèdes de lui, ce que tu en as écouté, et ce qu'il te manque encore.</p>
+      <ul class="ticks">
+        <li>« Toi et cet artiste »&nbsp;: le nombre d'albums que tu possèdes et tes écoutes</li>
+        <li>« Dans ta collection »&nbsp;: ses albums, en un geste</li>
+        <li>« À propos »&nbsp;: son origine, l'année de formation et de séparation, un extrait de Wikipédia</li>
+        <li>« Artistes liés »&nbsp;: les membres, les groupes, les projets parallèles</li>
+        <li>La discographie Discogs&nbsp;: albums, singles et EP, compilations, avec une coche sur ceux que tu as déjà</li>
+      </ul>
+    </div>
+    <div class="shot duo reveal">
+      <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/artiste.webp" alt="Page de Daft Punk dans Spinfolio : photo, nombre d'albums possédés et écoutes, albums de la collection" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/artiste-suite.webp" alt="Page de Daft Punk, suite : origine, formation, séparation, extrait de Wikipédia, membres du groupe et discographie Discogs" width="720" height="1565" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -500,7 +550,7 @@
       <p>Vise le code-barres au dos d'un disque : Spinfolio l'identifie sur Discogs et te propose de l'ajouter à ta collection ou à ta wantlist. Chez le disquaire comme en brocante.</p>
       <ul class="ticks">
         <li><strong>Un album à la fois</strong>, gratuit et sans limite : la caméra repère le code, tu choisis où l'ajouter</li>
-        <li><strong>Plusieurs albums à la suite</strong> avec le scan par lot : tu enchaînes les codes-barres, tu relis la revue, tu choisis le dossier, puis tu envoies tout d'un coup</li>
+        <li><strong>Plusieurs albums à la suite</strong> avec le scan par lot : tu enchaînes les codes-barres, tu relis la revue, tu choisis l'étagère de tout le lot, puis tu envoies tout d'un coup</li>
       </ul>
     </div>
     <div class="shot reveal">
@@ -510,7 +560,7 @@
           <figcaption>Scan d'un album<small>Gratuit</small></figcaption>
         </figure>
         <figure>
-          <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/scan.webp" alt="Revue du scan par lot : quatre albums scannés, choix du dossier et boutons Collection et Wantlist" width="720" height="1565" loading="lazy"></div></div>
+          <div class="phone single" style="--w:236px"><div class="screen"><img src="assets/scan.webp" alt="Revue du scan par lot : quatre albums scannés, avec les boutons Collection et Wantlist" width="720" height="1565" loading="lazy"></div></div>
           <figcaption>Scan par lot<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span><small>Relis la revue avant d'ajouter</small></figcaption>
         </figure>
       </div>
@@ -540,21 +590,54 @@
 <section class="block t-lilas" id="stats">
   <div class="wrap">
     <div class="head reveal">
-      <span class="eyebrow">Statistiques &middot; gratuit</span>
-      <h2>Ta collection en chiffres.</h2>
-      <p class="lead">Combien d'albums, d'artistes, d'arrivages par année&nbsp;: ta discothèque se lit d'un coup d'œil, sans rien payer.</p>
+      <span class="eyebrow">Statistiques</span>
+      <h2>Ta collection en chiffres, chapitre par chapitre.</h2>
+      <p class="lead">Tes artistes, tes genres, tes labels, tes exemplaires, ta cote et tes écoutes, en cinq chapitres. Les graphiques de ta collection et de tes goûts sont gratuits&nbsp;; tes exemplaires et tes écoutes sont dans Spinfolio Deluxe.</p>
+      <div class="tabs multi" role="group" aria-label="Chapitre des statistiques" data-target="chapters">
+        <button type="button" data-shot="collection" aria-pressed="true">Ma collection</button>
+        <button type="button" data-shot="gouts" aria-pressed="false">Mes goûts</button>
+        <button type="button" data-shot="exemplaires" aria-pressed="false">Mes exemplaires</button>
+        <button type="button" data-shot="cote" aria-pressed="false">Ma cote</button>
+        <button type="button" data-shot="ecoutes" aria-pressed="false">Mes écoutes</button>
+      </div>
     </div>
-    <div class="shot trio reveal">
-      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats.webp" alt="Onglet Stats : compteurs d'albums, de wantlist et d'artistes, derniers ajouts et nombre d'arrivages par année" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-graphiques.webp" alt="Stats, « Mes goûts » : artistes les plus présents dans la collection et répartition par genre musical" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-labels.webp" alt="Stats : répartition par label et sorties originales par décennie" width="720" height="1565" loading="lazy"></div></div>
+    <div class="chapters reveal" id="chapters">
+      <div class="chapter on" data-id="collection">
+        <p class="chapter-text">Les arrivages année par année, tes dernières acquisitions, la répartition par format et par label. <span class="badge acc">Gratuit</span></p>
+        <div class="shot trio">
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-collection.webp" alt="« Ma collection » : arrivages par année, dernières acquisitions et répartition par format" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-labels.webp" alt="« Ma collection » : formats et supports (vinyles, détail par taille) et répartition par label" width="720" height="1565" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="chapter" data-id="gouts">
+        <p class="chapter-text">Tes artistes phares, tes genres, les décennies de tes sorties. Avec Deluxe&nbsp;: la carte du monde de tes artistes, et la part de groupes et d'artistes solo. <span class="badge acc">Gratuit</span><span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></p>
+        <div class="shot trio">
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-origines.webp" alt="« Mes goûts » : carte du monde de l'origine des artistes et classement des pays" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-artistes.webp" alt="« Mes goûts » : groupes et artistes solo, décennie de formation des groupes, artistes phares" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-genres.webp" alt="« Mes goûts » : répartition par genre avec le détail par style, sorties originales par décennie" width="720" height="1565" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="chapter" data-id="exemplaires">
+        <p class="chapter-text">L'état de tes albums, d'où ils viennent, tes lieux favoris, leur protection et leurs marques particulières&nbsp;: dédicacés, numérotés, prêtés, à remplacer. <span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></p>
+        <div class="shot trio">
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-exemplaires.webp" alt="« Mes exemplaires » : état des albums, provenance et lieux favoris" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-exemplaires-suite.webp" alt="« Mes exemplaires » : protection des vinyles et marques particulières" width="720" height="1565" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="chapter" data-id="cote">
+        <p class="chapter-text">Ce que vaut ta collection d'après les ventes réelles sur Discogs, et avec Deluxe, ce qu'elle t'a coûté&nbsp;: ta plus-value. <span class="badge acc">Gratuit</span><span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></p>
+        <div class="shot trio">
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/stats-cote.webp" alt="« Ma cote » : investi, cote et plus-value, puis estimation minimum, médiane et maximum" width="720" height="1565" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="chapter" data-id="ecoutes">
+        <p class="chapter-text">Tes albums les plus écoutés, ton podium de l'année, tes écoutes mois par mois, et surtout les albums que tu oublies, avec les vinyles à nettoyer en priorité. <span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></p>
+        <div class="shot trio">
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/palmares.webp" alt="« Mes écoutes » : albums les plus écoutés et podium de l'année" width="720" height="1565" loading="lazy"></div></div>
+        <div class="phone single" style="--w:250px"><div class="screen"><img src="assets/ecoutes-a-ressortir.webp" alt="« Mes écoutes » : écoutes par mois, albums jamais écoutés ou à redécouvrir, vinyles à nettoyer en priorité" width="720" height="1565" loading="lazy"></div></div>
+        </div>
+      </div>
     </div>
-    <ul class="ticks" style="max-width:36em;margin:34px auto 0">
-      <li>Tes derniers ajouts et le rythme d'arrivée de tes albums, par année</li>
-      <li>Des graphiques par décennie, par genre, par format et par label, et le top 10 de tes artistes</li>
-      <li>L'estimation de ta collection, d'après l'historique réel des ventes Discogs</li>
-      <li>Le suivi de plus-value, les statistiques de tes exemplaires et le palmarès d'écoute sont réservés à Spinfolio Deluxe</li>
-    </ul>
   </div>
 </section>
 
@@ -568,6 +651,7 @@
     <div class="grid">
       <div class="card reveal"><span class="eyebrow">Discogs</span><h3>Collection et wantlist</h3><p>Ajouts illimités. Les ajouts, retraits et notes sont répercutés sur ton compte Discogs.</p></div>
       <div class="card reveal"><span class="eyebrow">Scan</span><h3>Scanner un code-barres</h3><p>Identifie un album par son code-barres et ajoute-le à ta collection ou à ta wantlist.</p></div>
+      <div class="card reveal"><span class="eyebrow">Accueil</span><h3>Ta collection te fait signe</h3><p>Chaque jour, un souvenir « Ce jour-là », un « Le savais-tu&nbsp;? » sur ta collection, tes derniers arrivages et le widget « Album du jour ».</p></div>
       <div class="card reveal"><span class="eyebrow">Affichage</span><h3>Liste, mosaïque, carrousel, bac</h3><p>Quatre affichages, neuf tris, filtres et barre pour sauter à une lettre ou à une année.</p></div>
       <div class="card reveal"><span class="eyebrow">Classement</span><h3>Notes et dossiers</h3><p>Classe à ta façon, avec une note sur 5 étoiles et tes dossiers Discogs.</p></div>
       <div class="card reveal"><span class="eyebrow">Valeur</span><h3>Prix d'achat, état et cote</h3><p>Note ce que tu as payé et l'état de chaque disque, et retrouve sa cote Discogs. Le suivi de la plus-value est réservé à Deluxe.</p></div>
@@ -584,7 +668,7 @@
     <div class="head reveal">
       <span class="pill"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span>
       <h2 style="margin-top:18px">Ta discothèque, <em>en édition deluxe.</em></h2>
-      <p class="lead">Neuf fonctions en plus, pour aller encore plus loin&nbsp;: la fiche perso de chaque exemplaire, sa plus-value, sa place dans ton meuble, les alertes de prix, le scan par lot, iCloud, le palmarès d'écoute, l'export enrichi et les palettes de couleurs.</p>
+      <p class="lead">Onze fonctions en plus, pour aller encore plus loin&nbsp;: le carnet de chaque exemplaire, tes étagères comme chez toi, la carte de tes goûts, le suivi de plus-value, les alertes de prix, le scan par lot, les albums que tu oublies, tes écoutes à la loupe, la synchronisation iCloud, l'export CSV enrichi et les palettes de couleurs.</p>
     </div>
 
     <div class="steps">
@@ -607,28 +691,40 @@
           <p>L'état de tes disques, d'où ils viennent et tes lieux favoris, leur protection, et leurs marques particulières&nbsp;: dédicaces, tirages numérotés, prêts et remplacements. Chaque ligne mène aux albums concernés.</p>
           <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/stats-exemplaires.webp" alt="Statistiques « Mes exemplaires » : état des disques, provenance et lieux favoris, protection des vinyles, marques particulières" width="720" height="1565" loading="lazy"></div></div></div>
         </article>
+        <article class="step" data-shot="carte">
+          <span class="eyebrow">La carte de tes goûts</span>
+          <h3>D'où viennent tes artistes.</h3>
+          <p>Une carte du monde colorée par le nombre d'artistes de ta collection venus de chaque pays, avec leur classement. Les origines viennent de MusicBrainz et de Wikidata, d'après l'identifiant Discogs de chaque artiste, et tu peux corriger celles qui te semblent fausses.</p>
+          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/stats-origines.webp" alt="Carte du monde de l'origine des artistes de la collection, avec le classement des pays" width="720" height="1565" loading="lazy"></div></div></div>
+        </article>
         <article class="step" data-shot="valeur">
           <span class="eyebrow">Valeur de la collection</span>
           <h3>Ce que vaut ta collection, et ce qu'elle t'a coûté.</h3>
           <p>« Investi vs cote actuelle » met face à face le total de ce que tu as payé et la cote de tes albums : ta plus-value latente, en euros et en pourcentage. Juste au-dessus, l'estimation de la collection, gratuite, s'appuie sur l'historique réel des ventes Discogs.</p>
-          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/cote-collection.webp" alt="Statistiques : estimation de la collection (minimum, médiane, maximum) et « Investi vs cote actuelle » avec le total investi, la cote actuelle et la plus-value latente" width="720" height="1565" loading="lazy"></div></div></div>
+          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/stats-cote.webp" alt="Statistiques : estimation de la collection (minimum, médiane, maximum) et « Investi vs cote actuelle » avec le total investi, la cote actuelle et la plus-value latente" width="720" height="1565" loading="lazy"></div></div></div>
+        </article>
+        <article class="step" data-shot="etageres">
+          <span class="eyebrow">Tes étagères</span>
+          <h3>Tes étagères, comme chez toi.</h3>
+          <p>Crée tes lieux et tes étagères (le salon, la cave, les casiers des petits formats) et range chaque exemplaire à sa place. La Collection se parcourt étagère par étagère, et l'Accueil te montre un aperçu de chacune.</p>
+          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/etageres.webp" alt="Mes étagères : lieux « Chez moi » et « Cave », avec leurs étagères et le nombre d'albums" width="720" height="1565" loading="lazy"></div></div></div>
         </article>
         <article class="step" data-shot="rangement">
           <span class="eyebrow">Où ranger l'album</span>
           <h3>Retrouve la place exacte de chaque album.</h3>
-          <p>Le guide te donne la position de l'album dans ton meuble, entre ses deux voisins, selon ta méthode de classement. Il s'ouvre aussi juste après l'ajout d'un album. Et le tri « Meuble » parcourt ta collection dans le même ordre, étagère par étagère.</p>
-          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/rangement.webp" alt="Guide de rangement : position dans le meuble entre les deux albums voisins" width="720" height="1565" loading="lazy"></div></div></div>
+          <p>Le guide te donne la position de l'album sur son étagère, entre ses deux voisins, selon ta méthode de classement. Il s'ouvre aussi juste après l'ajout d'un album. Et le tri « Rangement » parcourt ta collection dans le même ordre, étagère par étagère.</p>
+          <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/rangement.webp" alt="Guide de rangement : position sur l'étagère « Casiers salon », entre les deux albums voisins" width="720" height="1565" loading="lazy"></div></div></div>
         </article>
         <article class="step" data-shot="palmares">
-          <span class="eyebrow">Palmarès d'écoute</span>
+          <span class="eyebrow">Tes écoutes à la loupe</span>
           <h3>Tes albums et artistes les plus écoutés.</h3>
           <p>Chaque écoute sur ta platine alimente tes palmarès&nbsp;: tes albums et tes artistes les plus écoutés, et tes podiums du mois et de l'année.</p>
           <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/palmares.webp" alt="Statistiques, « Tops &amp; Palmarès » : les albums les plus écoutés sur ta platine et le podium de l'année" width="720" height="1565" loading="lazy"></div></div></div>
         </article>
         <article class="step" data-shot="ressortir">
-          <span class="eyebrow">À ressortir, à nettoyer</span>
-          <h3>Les disques oubliés, les vinyles à soigner.</h3>
-          <p>Tes écoutes mois par mois, les albums jamais posés sur la platine ou oubliés depuis un an, et les vinyles les plus écoutés depuis leur dernier nettoyage.</p>
+          <span class="eyebrow">Les albums que tu oublies</span>
+          <h3>Les albums oubliés, les vinyles à soigner.</h3>
+          <p>Tes écoutes mois par mois, les albums jamais posés sur la platine ou oubliés depuis un an, et les vinyles les plus écoutés depuis leur dernier nettoyage. De quoi ressortir ce que tu possèdes déjà.</p>
           <div class="inline-shot"><div class="phone single"><div class="screen"><img src="assets/ecoutes-a-ressortir.webp" alt="Statistiques d'écoute : écoutes par mois, albums jamais écoutés ou à redécouvrir, vinyles à nettoyer en priorité" width="720" height="1565" loading="lazy"></div></div></div>
         </article>
         <article class="step" data-shot="wantlist">
@@ -645,7 +741,9 @@
             <img class="on" data-id="cote" src="assets/cote.webp" alt="" width="720" height="1565" loading="lazy">
             <img data-id="histoire" src="assets/exemplaire.webp" alt="" width="720" height="1565" loading="lazy">
             <img data-id="exemplaires" src="assets/stats-exemplaires.webp" alt="" width="720" height="1565" loading="lazy">
-            <img data-id="valeur" src="assets/cote-collection.webp" alt="" width="720" height="1565" loading="lazy">
+            <img data-id="carte" src="assets/stats-origines.webp" alt="" width="720" height="1565" loading="lazy">
+            <img data-id="valeur" src="assets/stats-cote.webp" alt="" width="720" height="1565" loading="lazy">
+            <img data-id="etageres" src="assets/etageres.webp" alt="" width="720" height="1565" loading="lazy">
             <img data-id="rangement" src="assets/rangement.webp" alt="" width="720" height="1565" loading="lazy">
             <img data-id="palmares" src="assets/palmares.webp" alt="" width="720" height="1565" loading="lazy">
             <img data-id="ressortir" src="assets/ecoutes-a-ressortir.webp" alt="" width="720" height="1565" loading="lazy">
@@ -674,16 +772,16 @@
     </div>
     <p class="theme-name" id="theme-name" aria-live="polite">Survole ou touche un écran pour découvrir sa palette.</p>
     <div class="fan reveal" id="fan">
-      <div class="phone single" style="--i:0" tabindex="0" role="button" data-label="Spinfolio Signature — Violet orchidée vibrant &amp; iconique (offerte)" aria-label="Spinfolio Signature"><div class="screen"><img src="assets/theme-01-signature.webp" alt="Écran Statistiques de Spinfolio avec la palette Spinfolio Signature" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:1" tabindex="0" role="button" data-label="Bleu Électrique — Bleu cobalt moderne &amp; universel (Deluxe)" aria-label="Bleu Électrique"><div class="screen"><img src="assets/theme-02-bleu-electrique.webp" alt="Écran Statistiques de Spinfolio avec la palette Bleu Électrique" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:2" tabindex="0" role="button" data-label="Vert Émeraude — Sauge &amp; forêt apaisant (Deluxe)" aria-label="Vert Émeraude"><div class="screen"><img src="assets/theme-03-vert-emeraude.webp" alt="Écran Statistiques de Spinfolio avec la palette Vert Émeraude" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:3" tabindex="0" role="button" data-label="Orange Crépuscule — Tangerine chaleureuse &amp; coucher de soleil (Deluxe)" aria-label="Orange Crépuscule"><div class="screen"><img src="assets/theme-04-orange-crepuscule.webp" alt="Écran Statistiques de Spinfolio avec la palette Orange Crépuscule" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:4" tabindex="0" role="button" data-label="Rouge Rubis — Carmin intense &amp; rock (Deluxe)" aria-label="Rouge Rubis"><div class="screen"><img src="assets/theme-05-rouge-rubis.webp" alt="Écran Statistiques de Spinfolio avec la palette Rouge Rubis" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:5" tabindex="0" role="button" data-label="Violet Améthyste — Pourpre feutré &amp; jazz lounge (Deluxe)" aria-label="Violet Améthyste"><div class="screen"><img src="assets/theme-06-violet-amethyste.webp" alt="Écran Statistiques de Spinfolio avec la palette Violet Améthyste" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:6" tabindex="0" role="button" data-label="Cuivre &amp; Or Hifi — Ambre doré &amp; esprit audiophile (Deluxe)" aria-label="Cuivre &amp; Or Hifi"><div class="screen"><img src="assets/theme-07-cuivre-or-hifi.webp" alt="Écran Statistiques de Spinfolio avec la palette Cuivre &amp; Or Hifi" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:7" tabindex="0" role="button" data-label="Turquoise Pacifique — Lagon aéré, frais &amp; estival (Deluxe)" aria-label="Turquoise Pacifique"><div class="screen"><img src="assets/theme-08-turquoise-pacifique.webp" alt="Écran Statistiques de Spinfolio avec la palette Turquoise Pacifique" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:8" tabindex="0" role="button" data-label="Ardoise Titane — Monochrome chic &amp; intemporel (Deluxe)" aria-label="Ardoise Titane"><div class="screen"><img src="assets/theme-09-ardoise-titane.webp" alt="Écran Statistiques de Spinfolio avec la palette Ardoise Titane" width="720" height="1565" loading="lazy"></div></div>
-      <div class="phone single" style="--i:9" tabindex="0" role="button" data-label="Marron Espresso — Beige vinyle &amp; pochette vintage (Deluxe)" aria-label="Marron Espresso"><div class="screen"><img src="assets/theme-10-marron-espresso.webp" alt="Écran Statistiques de Spinfolio avec la palette Marron Espresso" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:0" tabindex="0" role="button" data-label="Spinfolio Signature — Violet orchidée vibrant &amp; iconique (offerte)" aria-label="Spinfolio Signature"><div class="screen"><img src="assets/theme-01-signature.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Spinfolio Signature" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:1" tabindex="0" role="button" data-label="Bleu Électrique — Bleu cobalt moderne &amp; universel (Deluxe)" aria-label="Bleu Électrique"><div class="screen"><img src="assets/theme-02-bleu-electrique.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Bleu Électrique" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:2" tabindex="0" role="button" data-label="Vert Émeraude — Sauge &amp; forêt apaisant (Deluxe)" aria-label="Vert Émeraude"><div class="screen"><img src="assets/theme-03-vert-emeraude.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Vert Émeraude" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:3" tabindex="0" role="button" data-label="Orange Crépuscule — Tangerine chaleureuse &amp; coucher de soleil (Deluxe)" aria-label="Orange Crépuscule"><div class="screen"><img src="assets/theme-04-orange-crepuscule.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Orange Crépuscule" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:4" tabindex="0" role="button" data-label="Rouge Rubis — Carmin intense &amp; rock (Deluxe)" aria-label="Rouge Rubis"><div class="screen"><img src="assets/theme-05-rouge-rubis.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Rouge Rubis" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:5" tabindex="0" role="button" data-label="Violet Améthyste — Pourpre feutré &amp; jazz lounge (Deluxe)" aria-label="Violet Améthyste"><div class="screen"><img src="assets/theme-06-violet-amethyste.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Violet Améthyste" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:6" tabindex="0" role="button" data-label="Cuivre &amp; Or Hifi — Ambre doré &amp; esprit audiophile (Deluxe)" aria-label="Cuivre &amp; Or Hifi"><div class="screen"><img src="assets/theme-07-cuivre-or-hifi.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Cuivre &amp; Or Hifi" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:7" tabindex="0" role="button" data-label="Turquoise Pacifique — Lagon aéré, frais &amp; estival (Deluxe)" aria-label="Turquoise Pacifique"><div class="screen"><img src="assets/theme-08-turquoise-pacifique.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Turquoise Pacifique" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:8" tabindex="0" role="button" data-label="Ardoise Titane — Monochrome chic &amp; intemporel (Deluxe)" aria-label="Ardoise Titane"><div class="screen"><img src="assets/theme-09-ardoise-titane.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Ardoise Titane" width="720" height="1565" loading="lazy"></div></div>
+      <div class="phone single" style="--i:9" tabindex="0" role="button" data-label="Marron Espresso — Beige vinyle &amp; pochette vintage (Deluxe)" aria-label="Marron Espresso"><div class="screen"><img src="assets/theme-10-marron-espresso.webp" alt="Écran « Ma collection » de Spinfolio avec la palette Marron Espresso" width="720" height="1565" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -715,9 +813,9 @@
           <tr class="sep"><td colspan="3">Réservé à Spinfolio Deluxe</td></tr>
           <tr><th scope="row">Suivi de plus-value<small>Ce que tu as payé face à la cote, par exemplaire et pour toute la collection</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Fiche perso de chaque exemplaire<small>Tags, notes, histoire, dédicace, prêts, entretien, jusqu'à 3 photos et statistiques de tes exemplaires</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
-          <tr><th scope="row">Aide au rangement<small>Position dans le meuble, entre ses deux voisins, et tri « Meuble »</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
+          <tr><th scope="row">Tes étagères et le guide de rangement<small>Tes lieux et tes étagères, la position de chaque album entre ses deux voisins, et le tri « Rangement »</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Scan par lot</th><td class="no">—</td><td class="yes gold">✓</td></tr>
-          <tr><th scope="row">Palmarès d'écoute sur platine<small>Albums et artistes les plus écoutés, podiums, écoutes par mois, disques à ressortir et vinyles à nettoyer</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
+          <tr><th scope="row">Palmarès d'écoute sur platine<small>Albums et artistes les plus écoutés, podiums, écoutes par mois, albums à ressortir et vinyles à nettoyer</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Alertes de prix sur la wantlist</th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Synchronisation iCloud</th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Export CSV enrichi<small>Ajoute les données de tes exemplaires : prix, états, tags, notes, histoire, écoutes</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
@@ -746,54 +844,91 @@
       <details><summary>Se connecter à Discogs</summary><div class="body">
         <p>Ta collection vit sur Discogs : Spinfolio en est une belle vitrine.</p>
         <ol><li>Dans Réglages, touche « Se connecter à Discogs », autorise l'app sur le site Discogs, puis reviens : ta collection et ta wantlist se chargent.</li><li>Pas encore de compte ? « Explorer avec une collection de démo » te fait tout essayer, Spinfolio Deluxe compris, sans rien modifier sur Discogs.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Les ajouts, les retraits, les notes et les dossiers sont répercutés sur ton compte Discogs. Les tags, les histoires et les photos, eux, restent propres à l'app.</p>
+        <p class="tip"><strong>Astuce.</strong> Les ajouts, les retraits, la note sur 5 et les dossiers sont répercutés sur ton compte Discogs. Les tags, les notes personnelles, les prix et états, les histoires et les photos, eux, restent propres à l'app.</p>
       </div></details>
       <details><summary>Collection ou wantlist ?</summary><div class="body">
         <p>La collection, ce sont les albums que tu possèdes ; la wantlist, ceux que tu cherches.</p>
-        <ol><li>Sur la fiche d'un album, les boutons deviennent « En collection » ou « En wantlist » une fois l'album ajouté.</li><li>Tu retrouves tes albums dans les onglets Collection et Wantlist, qui fonctionnent de la même façon.</li></ol>
+        <ol><li>Sur la fiche d'un album, les boutons deviennent « En collection » ou « En wantlist » une fois l'album ajouté. Pour un album que tu possèdes, la wantlist se réduit à son signet, au bout de la ligne.</li><li>Tu retrouves tes albums dans les onglets Collection et Wantlist, qui fonctionnent de la même façon.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Ajouter à ta collection un album de ta wantlist te propose de l'en retirer.</p>
       </div></details>
       <details><summary>Ajouter un album<span class="badge acc">Compte Discogs</span></summary><div class="body">
         <p>Cherche par nom ou scanne le code-barres de la pochette.</p>
         <ol><li>Onglet Recherche : tape un nom, ou touche l'icône de scan à droite du champ.</li><li>Sur la fiche, touche « Collection » ou « Wantlist » ; maintiens « Collection » pour choisir le dossier.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Tu as l'album en double ? Maintiens « En collection » puis touche « Ajouter un autre exemplaire ».</p>
+        <p class="tip"><strong>Astuce.</strong> Tu as l'album en double ? Touche « En collection » puis « Ajouter un autre exemplaire ».</p>
       </div></details>
       <details><summary>Scan par lot<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>Scanne plusieurs albums à la suite, chez un disquaire ou en brocante.</p>
         <ol><li>Dans l'onglet Recherche, touche l'icône de scan par lot, à côté de celle du scan.</li><li>Scanne les codes-barres à la suite, puis ajoute-les d'un coup à ta collection ou à ta wantlist. Si un code correspond à plusieurs éditions, l'écran de revue l'indique (« 3 éditions ») et te laisse choisir la bonne.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Un lot en cours est conservé : une confirmation te protège si tu fermes l'écran par erreur.</p>
       </div></details>
-      <details><summary>Juste après un ajout<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>L'app t'aide à compléter le prix d'achat et l'état du support puis t'indique où ranger ton album.</p>
-        <ol><li>Avec « Proposer après un ajout » (Réglages &gt; Suivi de plus-value), une feuille te demande aussitôt le prix payé et l'état.</li><li>Sur la fiche, l'encart « Ajouté à ta collection ! » mène à l'emplacement de l'album dans ton meuble (Spinfolio Deluxe).</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Le dossier d'arrivée se règle dans Réglages &gt; Organisation &gt; « Gestion des dossiers » ; « Toujours demander » te le fait choisir à chaque ajout.</p>
+      <details><summary>Juste après un ajout<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>L'app te fait compléter ton album, puis te montre ton exemplaire.</p>
+        <ol><li>Après l'ajout d'un album, « Compléter mon album » s'ouvre : choisis son étagère si tu en as créé, puis le prix payé et l'état. « Passer » le laisse tel quel.</li><li>En scan par lot, l'étagère se choisit pour tout le lot, puis prix et état album par album si tu le veux. La feuille refermée, la carte « Mon exemplaire » de la fiche s'allume : touche-la pour compléter le reste (histoire, photos, tags…).</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Un album laissé sans prix ni état se retrouve avec le filtre « À compléter » de la Collection.</p>
+      </div></details>
+    </div>
+    <div class="manual-group reveal"><h3>Accueil</h3>
+      <details><summary>Ton accueil<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>L'app s'ouvre sur « Aujourd'hui » : la nouvelle du moment, tes compteurs et des raccourcis.</p>
+        <ol><li>Sous la salutation, une phrase te signale les alertes de prix atteintes, les albums arrivés cette semaine ou ta dernière écoute. Suivie d'un chevron, elle se touche : les prix atteints, les arrivages récents ou la fiche de l'album. Les tuiles « Collection » et « Wantlist » mènent à la liste, « Artistes » au chapitre « Mes goûts ».</li><li>Ton avatar, en haut à droite, ouvre les Réglages.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Sous le titre, passe d'« Aujourd'hui » à « En chiffres ». Touche à nouveau l'onglet Accueil pour remonter en haut de la page, puis pour revenir sur « Aujourd'hui ».</p>
+      </div></details>
+      <details><summary>Le savais-tu ?<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Sous tes compteurs, un fait du jour sur ta collection ou tes écoutes, illustré par tes pochettes : ton label n° 1, ta décennie favorite, ton jour de platine…</p>
+        <ol><li>Un nouveau fait chaque jour, tiré de tes propres chiffres. Les pochettes à côté sont celles des albums concernés : tes vinyles, les albums de ton label n° 1, ceux que tu écoutes le samedi…</li><li>Touche-le pour aller plus loin : le chapitre de « En chiffres » qui en parle, l'album ou l'artiste concerné.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> <span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span> Les faits sur tes artistes (pays, villes, anniversaires de formation, groupes séparés, albums solo) viennent de leur origine, retrouvée sur MusicBrainz et Wikidata.</p>
+      </div></details>
+      <details><summary>Les raccourcis<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Sous « Le savais-tu ? », trois boutons : ajouter un album par recherche ou par scan, et gérer tes tags.</p>
+        <ol><li>« Ajouter par recherche » ouvre l'onglet Recherche ; « Ajouter par scan » ouvre directement le scanner de code-barres. Le scan simple est gratuit.</li><li>« Gérer mes tags » ouvre la page de tes tags sans quitter l'Accueil (Spinfolio Deluxe).</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Tant que ta collection est vide, seuls les deux ajouts restent, sous l'illustration du bac. Ils sont aussi sur les écrans de la Collection et de la Wantlist vides.</p>
+      </div></details>
+      <details><summary>Mes étagères<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>Tes albums rangés comme chez toi : chaque étagère avec ses dernières pochettes.</p>
+        <ol><li>Touche l'étiquette d'une étagère, sur le chant de la planche, pour ouvrir la Collection dessus ; touche une pochette pour ouvrir sa fiche.</li><li>« Toutes mes étagères » déplie les autres sur place, « Afficher moins » les replie.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> « Gérer », à droite du titre « Mes étagères », ouvre la page de tes étagères sans quitter l'Accueil : c'est là qu'elles se créent et s'ordonnent, avec tes lieux.</p>
+      </div></details>
+      <details><summary>À redécouvrir<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>Chaque jour, un album de ta collection que tu n'as pas sorti depuis longtemps, ou jamais.</p>
+        <ol><li>Touche « J'écoute » pour le poser sur ta platine, ou « Un autre » pour en tirer un nouveau.</li><li>Touche l'album pour ouvrir sa fiche : sous le titre, la date de ta dernière écoute.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> C'est le même album que le widget « Album du jour » : « Un autre » change aussi le widget.</p>
+      </div></details>
+      <details><summary>Arrivages et souvenirs<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Tes derniers ajouts, tes arrivages de l'année et un souvenir de ta collection ce jour-là.</p>
+        <ol><li>« Derniers ajouts » montre tes derniers albums ; « Arrivages », une barre par mois sur un an. « Voir tous les arrivages » ouvre le graphique complet dans « En chiffres ».</li><li>« Ce jour-là » raconte un souvenir d'une année passée, à la même date ou la même semaine : un album entré dans ta collection ce jour-là. Avec Deluxe, il raconte aussi l'anniversaire de ta collection, ton 100ᵉ album, ton premier album d'un artiste ou d'un style, une grosse journée d'achats, ou ce que tu écoutais sur ta platine.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> « Arrivages » et « Ce jour-là » suivent la date d'acquisition notée dans « Mon exemplaire » ; sans elle, la date d'ajout. Avec Deluxe, « Ce jour-là » rappelle aussi le lieu d'achat.</p>
       </div></details>
     </div>
     <div class="manual-group reveal"><h3>Collection et Wantlist</h3>
       <details><summary>Quatre affichages</summary><div class="body">
         <p>Liste, mosaïque, carrousel ou bac : choisis ce qui te parle.</p>
-        <ol><li>Touche « ··· » en haut à droite, puis « Affichage » : ton choix est retenu, séparément pour la Collection et la Wantlist.</li><li>Dans le bac, glisse vers le bas pour faire basculer l'album de devant et découvrir le suivant, vers le haut pour revenir en arrière.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Le bouton rond « Album au hasard », en haut de la Collection, en tire un pour toi.</p>
+        <ol><li>Touche « ··· » en haut à droite, puis choisis l'affichage : ton choix est retenu, séparément pour la Collection et la Wantlist.</li><li>Dans le bac, glisse vers le bas pour faire basculer l'album de devant et découvrir le suivant, vers le haut pour revenir en arrière.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Le bouton rond « Album au hasard », en haut de la Collection, en tire un pour toi. En mosaïque, « ··· » puis « Taille des pochettes » règle leur taille.</p>
       </div></details>
       <details><summary>Trier et naviguer</summary><div class="body">
-        <p>Jusqu'à dix tris, dans les deux sens, et une barre pour sauter à une lettre.</p>
-        <ol><li>Touche « ··· », puis « Tri » : choisis un critère et le sens.</li><li>Glisse le doigt sur la barre à droite pour sauter à une lettre ou à une année.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> « Date d'acquisition » range chaque album à la date notée dans « Mon exemplaire » (achat ou cadeau) ou, à défaut, à sa date d'ajout ; en liste, la ligne indique « Acquis le » ou « Ajouté le ». « Meuble », réservé à Spinfolio Deluxe, suit ta règle de rangement (Réglages &gt; Rangement).</p>
+        <p>Jusqu'à neuf tris, dans les deux sens, et une barre pour sauter à une lettre.</p>
+        <ol><li>Touche le sous-titre sous « Ta collection », ou « ··· » puis « Tri », en bas du menu : choisis un critère et le sens.</li><li>Glisse le doigt sur la barre à droite pour sauter à une lettre ou à une année.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> « Date d'acquisition » range chaque album à la date notée dans « Mon exemplaire » (achat ou cadeau, avec Spinfolio Deluxe) ou, à défaut, à sa date d'ajout à la collection : sans date notée, c'est l'ordre d'ajout. Sur la fiche de l'album, chaque exemplaire indique « Acheté le », « Offert le » (provenance « Cadeau ») ou, sans date notée, « Ajouté le ». « Rangement », réservé à Spinfolio Deluxe, suit ta règle de rangement (Réglages &gt; Rangement).</p>
       </div></details>
       <details><summary>Filtrer ta collection</summary><div class="body">
-        <p>Par dossier, tag, support, ou d'après ce que tu as noté dans « Mon exemplaire ».</p>
-        <ol><li>Touche le nom du dossier sous le titre « Ta collection » pour en changer.</li><li>Touche « ··· » puis « Filtres » : tags, « Format » et « Mon exemplaire » (prêtés, dédicacés, à remplacer, sans prix d'achat, sans pochette plastique, provenance…).</li></ol>
+        <p>Par tag, support, dossier Discogs, ou d'après ce que tu as noté dans « Mon exemplaire ».</p>
+        <ol><li>La Collection montre tous tes albums, tous dossiers Discogs confondus ; avec Spinfolio Deluxe, choisis une étagère ou un lieu sous le titre « Ta collection ».</li><li>Touche « ··· » puis « Filtres » : tags, « Format », « Mon exemplaire » (prêtés, dédicacés, à remplacer, sans prix d'achat, sans pochette plastique, provenance…) et « Dossier Discogs » si tu en as plusieurs.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Avec plusieurs tags, seuls les albums qui les portent tous restent affichés. Les filtres actifs s'affichent en puces sous le titre ; « Effacer les filtres » les retire tous.</p>
       </div></details>
       <details><summary>Agir sur un album</summary><div class="body">
         <p>Glisse une ligne, ou maintiens-la, pour écouter, ranger, modifier ou supprimer.</p>
-        <ol><li>« Modifier » ouvre « Mon exemplaire » ; « Ranger » montre sa place dans ton meuble (Spinfolio Deluxe).</li><li>Touche « ··· » puis « Sélectionner » pour agir sur plusieurs albums à la fois : dossier, tags (Spinfolio Deluxe), pochettes de protection des vinyles, suppression.</li></ol>
+        <ol><li>« Modifier » ouvre « Mon exemplaire » ; « Ranger » montre sa place sur son étagère (Spinfolio Deluxe).</li><li>Touche « ··· » puis « Sélectionner » pour agir sur plusieurs albums à la fois : étagère et tags (Spinfolio Deluxe), pochettes de protection des vinyles, dossier Discogs, suppression.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Une suppression demande toujours confirmation, et te laisse choisir de garder ou non les écoutes notées pour l'album.</p>
+      </div></details>
+      <details><summary>Ta ligne en un coup d'œil<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>En liste, chaque album de la Collection résume ton exemplaire : son état, ses marques et à qui il est prêté.</p>
+        <ol><li>Sous l'artiste : l'état abrégé (disque / pochette), une icône par marque (dédicacé, numéroté, à remplacer), puis ton premier tag.</li><li>Un album prêté n'affiche que « Prêté à… » : touche la ligne pour tout voir dans « Mon exemplaire ».</li></ol>
+        <p class="tip"><strong>Astuce.</strong> VoiceOver lit l'état et les marques en toutes lettres.</p>
       </div></details>
       <details><summary>La Wantlist<span class="badge acc">Compte Discogs</span></summary><div class="body">
         <p>Les mêmes affichages et tris que la Collection, avec ses propres actions.</p>
         <ol><li>Glisse ou maintiens une ligne : « Alerte » (Spinfolio Deluxe), « Vers la collection » quand tu l'as trouvé, ou « Supprimer ».</li><li>« ··· » propose aussi « Sélectionner », le tri et le filtre par format.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> « Vers la collection » te fait choisir le dossier : l'album entre dans ta collection, puis quitte ta wantlist.</p>
+        <p class="tip"><strong>Astuce.</strong> « Vers la collection » demande confirmation : l'album entre dans ta collection, puis quitte ta wantlist.</p>
       </div></details>
     </div>
     <div class="manual-group reveal"><h3>Fiche d'un album</h3>
@@ -803,13 +938,13 @@
         <p class="tip"><strong>Astuce.</strong> Touche la pochette pour l'agrandir. En haut à droite, partage l'album ou ouvre sa page sur Discogs.</p>
       </div></details>
       <details><summary>Mon exemplaire en aperçu<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>Sous les boutons, une ligne par exemplaire : son dossier, sa plus-value et ses tags.</p>
-        <ol><li>La ligne indique le dossier et la date d'ajout ; la pastille de plus-value (Spinfolio Deluxe) apparaît dès que le prix payé est noté, sinon « Prix et état » invite à le saisir.</li><li>Touche la ligne pour ouvrir « Mon exemplaire » ; les deux premiers tags s'affichent, les autres sont comptés.</li></ol>
+        <p>Sous les boutons, une ligne par exemplaire : sa date, son état, sa plus-value et ses tags.</p>
+        <ol><li>La ligne indique la date d'acquisition (ou d'ajout) et le lieu, puis l'état abrégé et la pastille de plus-value (Spinfolio Deluxe). Dessous, des pastilles « + Prix et état », « + Histoire », « + Photo », « + Tags » et « + Note » montrent ce qui reste à noter (Spinfolio Deluxe) : chacune mène droit à la bonne section.</li><li>Touche la ligne pour ouvrir « Mon exemplaire » ; les deux premiers tags s'affichent, les autres sont comptés.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Sans Spinfolio Deluxe, la pastille garde son aspect mais masque le montant. Avec plusieurs exemplaires, chacun a sa ligne, numérotée.</p>
       </div></details>
       <details><summary>L'album : rangement, écoutes et note<span class="badge acc">Compte Discogs</span></summary><div class="body">
         <p>Ce qui vaut pour l'album entier, quel que soit l'exemplaire.</p>
-        <ol><li>La tuile « Rangement » montre sa place dans ton meuble (Spinfolio Deluxe) ; « Mes écoutes » lance une écoute sur ta platine et compte les précédentes.</li><li>Touche les étoiles de « Ma note » pour noter l'album sur 5.</li></ol>
+        <ol><li>La tuile « Rangement » montre sa place sur son étagère (Spinfolio Deluxe) ; « Mes écoutes » lance une écoute sur ta platine et compte les précédentes.</li><li>Touche les étoiles de « Ma note » pour noter l'album sur 5.</li></ol>
         <p class="tip"><strong>Astuce.</strong> La note vaut pour l'album, pas pour un exemplaire : Discogs la partage entre tous tes exemplaires.</p>
       </div></details>
       <details><summary>Sur Discogs</summary><div class="body">
@@ -819,23 +954,23 @@
     </div>
     <div class="manual-group reveal"><h3>Mon exemplaire</h3>
       <details><summary>Ouvrir « Mon exemplaire »<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>Chaque exemplaire a sa propre fiche, avec son dossier et tout ce que tu notes dessus.</p>
-        <ol><li>Sur la fiche de l'album, touche la ligne de l'exemplaire ; depuis la Collection, glisse une ligne et touche « Modifier ».</li><li>En haut : la pastille « Dossier » pour le déplacer, la corbeille pour le supprimer, et deux onglets, « Dans l'app » et « Sur Discogs ».</li></ol>
+        <p>Chaque exemplaire a sa propre fiche, avec tout ce que tu notes dessus.</p>
+        <ol><li>Sur la fiche de l'album, touche la ligne de l'exemplaire, ou une pastille « + … » pour aller droit à ce qui manque (Spinfolio Deluxe) ; depuis la Collection, glisse une ligne et touche « Modifier ».</li><li>En haut : la corbeille pour le supprimer, et deux onglets, « Dans l'app » et « Sur Discogs » (dossier Discogs et champs personnalisés).</li></ol>
         <p class="tip"><strong>Astuce.</strong> Sans Spinfolio Deluxe, tout ce que tu as noté (tags, notes, histoire, suivi, photos) reste lisible, mais ne se modifie plus.</p>
       </div></details>
-      <details><summary>Ma plus-value<span class="badge acc">Compte Discogs</span></summary><div class="body">
+      <details><summary>Ma plus-value<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>Note ce que tu as payé : l'app le compare à la cote Discogs de ton exemplaire.</p>
         <ol><li>Dans « Ma plus-value », touche « Payé » et saisis le prix ; la cote s'affiche à côté.</li><li>Sans état du support, la cote est une moyenne de tous les états : touche l'invitation pour le noter, en tête de « Mon suivi ».</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Le prix et la cote sont gratuits ; la plus-value (cote moins prix payé) est une fonction Spinfolio Deluxe, détaillée dans Stats. La devise se choisit dans Réglages &gt; Suivi de plus-value.</p>
+        <p class="tip"><strong>Astuce.</strong> La cote est gratuite. La saisie du prix et de l'état et la plus-value (cote moins prix payé) sont des fonctions Spinfolio Deluxe ; celle de la collection est détaillée dans l'Accueil, « En chiffres ». La devise se choisit dans Réglages &gt; Suivi de plus-value.</p>
       </div></details>
       <details><summary>L'histoire de mon album<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>D'où vient ton exemplaire, et ce qui le rend unique.</p>
-        <ol><li>Choisis la provenance (disquaire, brocante, salon du disque, concert, en ligne, cadeau…), puis le lieu et la date d'acquisition.</li><li>Indique s'il est dédicacé, avec le contexte, et son numéro de tirage.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> La date d'acquisition sert au tri « Date d'acquisition » de la Collection et aux « Dernières acquisitions » de Stats.</p>
+        <ol><li>Choisis la provenance (disquaire, brocante, salon du disque, concert, en ligne, cadeau…), puis le lieu et la date d'acquisition : en tapant le lieu, l'app te souffle ceux déjà notés.</li><li>Indique s'il est dédicacé, avec le contexte, et son numéro de tirage.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Pour garder la suggestion du lieu, touche espace (mot suivant) ou OK (tout le lieu). La date d'acquisition sert au tri « Date d'acquisition », aux « Arrivages » de l'Accueil et aux « Dernières acquisitions » de « En chiffres » ; sans elle, c'est la date d'ajout qui compte.</p>
       </div></details>
       <details><summary>Mon suivi<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>Où est ton exemplaire, et dans quel état.</p>
-        <ol><li>En tête, l'état du support et de la pochette (gratuit) ; puis ses écoutes sur platine, et à qui tu l'as prêté.</li><li>Pour un vinyle : dernier nettoyage, pochette plastique, sous-pochette antistatique. « À remplacer » propose de chercher un meilleur exemplaire.</li></ol>
+        <ol><li>En tête, l'état du support et de la pochette ; puis ses écoutes sur platine, et à qui tu l'as prêté.</li><li>Pour un vinyle : dernier nettoyage, pochette plastique, sous-pochette antistatique. « À remplacer » propose de chercher un meilleur exemplaire.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Les pochettes de protection se cochent aussi en lot : « ··· » puis « Sélectionner » dans la Collection.</p>
       </div></details>
       <details><summary>Mes photos<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
@@ -850,7 +985,7 @@
       </div></details>
       <details><summary>L'onglet « Sur Discogs »<span class="badge acc">Compte Discogs</span></summary><div class="body">
         <p>Les champs personnalisés de ton compte Discogs (notes, état de la pochette…), modifiables sans quitter l'app.</p>
-        <ol><li>Dans « Mon exemplaire », touche « Sur Discogs » : chaque champ modifié est enregistré sur ton compte.</li><li>Pour relier le prix et l'état à des champs Discogs (import ou envoi), ouvre Réglages &gt; Suivi de plus-value.</li></ol>
+        <ol><li>Dans « Mon exemplaire », touche « Sur Discogs » : chaque champ modifié est enregistré sur ton compte.</li><li>Pour reprendre le prix et l'état depuis des champs Discogs, ouvre Réglages &gt; Suivi de plus-value &gt; Importer depuis Discogs (Spinfolio Deluxe) : les champs choisis y sont retenus. L'import va de Discogs vers l'app : les prix et états que tu saisis ne sont jamais envoyés à Discogs.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Ces champs se créent sur le site Discogs : « Gérer les champs sur discogs.com » y mène.</p>
       </div></details>
     </div>
@@ -861,9 +996,9 @@
         <p class="tip"><strong>Astuce.</strong> Glisse un résultat que tu possèdes pour lancer une écoute. La recherche Discogs demande une connexion réseau.</p>
       </div></details>
       <details><summary>La page d'un artiste</summary><div class="body">
-        <p>Ce que tu as de lui, et toute sa discographie Discogs.</p>
-        <ol><li>Touche le nom de l'artiste sous le titre d'une fiche, ou cherche-le avec « Artistes ».</li><li>« Toi et cet artiste » compte tes albums, ta wantlist et tes écoutes ; plus bas, « Dans ta collection » puis « Discographie Discogs ».</li></ol>
-        <p class="tip"><strong>Astuce.</strong> La photo de l'artiste vient d'Apple Music : autorise l'accès à Apple Music pour l'afficher.</p>
+        <p>Ce que tu as de lui, son histoire, ses artistes liés et toute sa discographie Discogs.</p>
+        <ol><li>Touche le nom de l'artiste sous le titre d'une fiche, ou cherche-le avec « Artistes ». « Toi et cet artiste » compte tes albums, ta wantlist et tes écoutes, puis « Dans ta collection » les montre.</li><li>« À propos » donne son origine, ses dates et un résumé Wikipédia ; « Artistes liés », les membres du groupe ou ses groupes ; enfin, « Discographie Discogs ».</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Touche la ligne « Origine » pour voir d'où vient ce pays, selon MusicBrainz et Wikidata. La photo de l'artiste vient d'Apple Music : autorise l'accès à Apple Music pour l'afficher.</p>
       </div></details>
       <details><summary>Toutes les éditions d'un album</summary><div class="body">
         <p>Un même album existe souvent en plusieurs pressages : compare-les.</p>
@@ -871,36 +1006,46 @@
         <p class="tip"><strong>Astuce.</strong> Touche le label dans « L'édition » pour parcourir son catalogue.</p>
       </div></details>
     </div>
-    <div class="manual-group reveal"><h3>Statistiques</h3>
-      <details><summary>Ta collection en chiffres<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>Compteurs, derniers ajouts, arrivages et supports : le chapitre « Ma collection ».</p>
-        <ol><li>La page se lit en cinq chapitres : « Ma collection », « Mes goûts », « Mes exemplaires », « Ma cote » et « Mes écoutes ».</li><li>Touche « Collection » ou « Wantlist » pour aller à la liste, ou un album de « Derniers ajouts » pour ouvrir sa fiche.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Les compteurs et la cote demandent une connexion réseau ; hors ligne, le reste s'appuie sur ta dernière synchronisation.</p>
+    <div class="manual-group reveal"><h3>En chiffres</h3>
+      <details><summary>Mes grades<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Des grades récompensent la taille de ta collection et tes écoutes sur platine.</p>
+        <ol><li>En haut de « En chiffres », dans l'Accueil, la carte « Mes grades » montre ton grade et ce qu'il te reste avant le suivant. Touche « Albums » ou « Écoutes » pour ouvrir son parcours.</li><li>Chaque parcours montre ton grade, sa date d'obtention et la jauge vers le suivant.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Un grade obtenu ne se perd jamais, même si tu supprimes des albums. Une célébration s'affiche à chaque nouveau grade.</p>
       </div></details>
-      <details><summary>Graphiques et répartitions<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>Arrivages et supports, puis artistes, genres, labels et années de sortie, en graphiques.</p>
-        <ol><li>Touche une portion ou une barre : la liste des albums correspondants s'ouvre. Dans « Sorties originales », bascule entre années et décennies.</li><li>Dans « Arrivages », choisis « Ajout à la collection » ou, avec Spinfolio Deluxe, « Acquisition » : les albums sont alors classés par date d'achat, et « Derniers ajouts » devient « Dernières acquisitions ».</li></ol>
-        <p class="tip"><strong>Astuce.</strong> En mode « Acquisition », un album sans date d'achat garde sa date d'ajout. L'année de sortie originale est retrouvée album par album : sur une grande collection, le calcul prend un moment.</p>
+      <details><summary>Ta collection en chiffres<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Cinq chapitres, et d'abord « Ma collection » : arrivages, supports et labels.</p>
+        <ol><li>Dans l'Accueil, touche « En chiffres » : cinq cartes, « Ma collection », « Mes goûts », « Mes exemplaires », « Ma cote » et « Mes écoutes », chacune avec son chiffre clé. Touche une carte pour ouvrir le chapitre.</li><li>« Ma collection » : « Arrivages » par année, d'après la date d'acquisition notée dans « Mon exemplaire » ou à défaut la date d'ajout, tes « Dernières acquisitions » dès qu'une date est notée, puis « Formats &amp; supports » et « Labels ».</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Dans tous les chapitres, touche une portion ou une barre d'un graphique : la liste des albums correspondants s'ouvre. La cote demande une connexion réseau ; hors ligne, le reste s'appuie sur ta dernière synchronisation.</p>
+      </div></details>
+      <details><summary>Tes goûts<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Tes artistes phares, tes genres et les époques de tes albums : le chapitre « Mes goûts ».</p>
+        <ol><li>« Artistes phares » classe les artistes les plus présents : touche-en un pour voir ses albums. Puis « Genres musicaux ».</li><li>« Sorties originales » range tes albums par année de première sortie : bascule entre années et décennies.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> L'année de sortie originale est retrouvée album par album : sur une grande collection, le calcul prend un moment. La tuile « Artistes » d'« Aujourd'hui » mène aussi à ce chapitre.</p>
+      </div></details>
+      <details><summary>Origine des artistes<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>La carte du monde des pays d'où viennent tes artistes, et le portrait de ceux que tu collectionnes.</p>
+        <ol><li>En tête de « Mes goûts », touche la carte pour l'ouvrir en plein écran : pince pour zoomer, ou cadre « Mes pays » ou un continent. Touche un pays pour voir ses villes et ses artistes, puis un artiste pour ouvrir sa page.</li><li>Plus bas, « Tes artistes » : la part de groupes et d'artistes solo, et la décennie de formation de tes groupes.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Les pays viennent de MusicBrainz et Wikidata, d'après l'identifiant Discogs de chaque artiste. Maintiens un artiste pour voir d'où vient son pays, et le corriger si besoin ; « À vérifier » regroupe les cas douteux.</p>
       </div></details>
       <details><summary>Tes exemplaires en chiffres<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
-        <p>État des disques, provenance, protection des vinyles et marques particulières.</p>
+        <p>État des albums, provenance, protection des vinyles et marques particulières.</p>
         <ol><li>Dans le chapitre « Mes exemplaires », les chiffres viennent de ce que tu notes dans « Mon exemplaire ».</li><li>Touche une ligne ou une tuile (dédicacés, numérotés, prêtés, à remplacer) pour voir les albums concernés.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Tout est calculé sur ton iPhone : ce chapitre fonctionne aussi hors ligne.</p>
       </div></details>
+      <details><summary>Ce que vaut ta collection<span class="badge acc">Compte Discogs</span></summary><div class="body">
+        <p>Une fourchette de la cote de ta collection, d'après les ventes réelles sur Discogs.</p>
+        <ol><li>Dans l'Accueil, « En chiffres », carte « Ma cote » : « Estimation de la collection » donne le minimum, la médiane et le maximum.</li><li>Juste au-dessus, la plus-value compare cette cote à ce que tu as payé (Spinfolio Deluxe).</li></ol>
+        <p class="tip"><strong>Astuce.</strong> L'estimation demande une connexion réseau ; Discogs la calcule dans la devise de ton compte.</p>
+      </div></details>
       <details><summary>Plus-value<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>Compare ce que tu as payé à la cote actuelle de ta collection.</p>
-        <ol><li>Renseigne le prix payé dans « Mon exemplaire », section « Ma plus-value ».</li><li>Dans Stats, chapitre « Ma cote » : « Estimation de la collection », puis les tuiles « Investi », « Cote » et « Plus-value », comparées à la médiane Discogs.</li></ol>
+        <ol><li>Renseigne le prix payé dans « Mon exemplaire », section « Ma plus-value ».</li><li>Dans l'Accueil, « En chiffres », carte « Ma cote » : les tuiles « Investi », « Cote » et « Plus-value », comparées à la médiane Discogs.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Le total investi ne compte que les exemplaires dont le prix d'achat est renseigné. Si ta devise Discogs n'est pas celle de l'app, la cote est convertie au taux du jour.</p>
       </div></details>
       <details><summary>Palmarès d'écoute<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
         <p>Tes albums et artistes les plus écoutés sur ta platine.</p>
-        <ol><li>Touche « J'écoute » sur un album quand tu le poses sur ta platine.</li><li>Dans Stats, chapitre « Mes écoutes » : « Tops &amp; Palmarès » montre le classement et le podium par période ; plus bas, les albums à ressortir, tes écoutes par mois et les vinyles à nettoyer en priorité.</li></ol>
+        <ol><li>Touche « J'écoute » sur un album quand tu le poses sur ta platine.</li><li>Dans l'Accueil, « En chiffres », carte « Mes écoutes » : « Tops &amp; Palmarès » montre le classement et le podium par période ; plus bas, « À ressortir », « Écoutes par mois » et « À nettoyer en priorité ».</li></ol>
         <p class="tip"><strong>Astuce.</strong> Les lectures Apple Music ne sont pas comptées.</p>
-      </div></details>
-      <details><summary>Mes grades<span class="badge acc">Compte Discogs</span></summary><div class="body">
-        <p>Des grades récompensent la taille de ta collection et tes écoutes sur platine.</p>
-        <ol><li>Dans Réglages, touche les tuiles « Disques » et « Écoutes » sous ton nom pour ouvrir « Mes grades ».</li><li>Chaque parcours montre ton grade, sa date d'obtention et la jauge vers le suivant.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Un grade obtenu ne se perd jamais, même si tu supprimes des albums. Une célébration s'affiche à chaque nouveau grade.</p>
       </div></details>
     </div>
     <div class="manual-group reveal"><h3>Écoute sur platine</h3>
@@ -912,7 +1057,7 @@
       <details><summary>Live Activity et arrêt automatique</summary><div class="body">
         <p>Ton album en cours reste visible sur l'écran verrouillé, et l'écoute s'arrête toute seule.</p>
         <ol><li>Dans Réglages, ouvre « Écoute et Apple Music » et choisis la durée de « Arrêt automatique de l'écoute ».</li><li>À la fin de cette durée, l'écoute s'arrête sans que tu aies rien à faire.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Touche la Live Activity pour revenir à la fiche de l'album. Chaque écoute alimente le palmarès de Stats (Spinfolio Deluxe).</p>
+        <p class="tip"><strong>Astuce.</strong> Touche la Live Activity pour revenir à la fiche de l'album. Chaque écoute alimente le palmarès de « En chiffres », dans l'Accueil (Spinfolio Deluxe).</p>
       </div></details>
       <details><summary>Siri et Raccourcis</summary><div class="body">
         <p>Lance ou arrête une écoute à la voix, ou tire un album au hasard.</p>
@@ -924,30 +1069,35 @@
         <p class="tip"><strong>Astuce.</strong> Ces lectures ne comptent pas comme des écoutes sur platine.</p>
       </div></details>
       <details><summary>Widget « Album du jour »</summary><div class="body">
-        <p>Un album de ta collection tiré au hasard chaque jour, sur ton écran d'accueil.</p>
+        <p>Chaque jour, un album de ta collection à ressortir, sur ton écran d'accueil.</p>
         <ol><li>Maintiens l'écran d'accueil, touche « + » et cherche Spinfolio.</li><li>Choisis « Album du jour », en petit, moyen ou grand format ; touche-le pour ouvrir la fiche de l'album.</li></ol>
       </div></details>
     </div>
     <div class="manual-group reveal"><h3>Rangement</h3>
       <details><summary>Où ranger un album<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
-        <p>Le guide de rangement te donne sa position dans le meuble, entre ses deux voisins.</p>
+        <p>Le guide de rangement te donne sa position sur son étagère, entre ses deux voisins.</p>
         <ol><li>Sur la fiche, touche la tuile « Rangement » ; ou glisse une ligne de la Collection et touche « Ranger ».</li><li>Repère l'album central et ses deux voisins : c'est entre eux qu'il va.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Le guide de rangement s'ouvre aussi depuis l'encart affiché juste après un ajout. Touche « Modifier » sous la méthode de classement pour en changer.</p>
+        <p class="tip"><strong>Astuce.</strong> Touche « Modifier » sous la méthode de classement pour en changer.</p>
       </div></details>
       <details><summary>Ta méthode de classement</summary><div class="body">
-        <p>Quatre règles, pour classer comme dans ton meuble.</p>
-        <ol><li>Dans Réglages, ouvre « Rangement », puis touche « Règle de rangement dans le meuble ».</li><li>Choisis : artiste puis année originale, artiste puis titre, année seule, ou artiste puis année de l'édition.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> L'année originale vient du master Discogs ; l'édition peut être une réédition plus récente.</p>
+        <p>Quatre règles, pour classer comme sur tes étagères.</p>
+        <ol><li>Dans Réglages, ouvre « Rangement », puis touche « Règle de rangement ».</li><li>Choisis : artiste puis année originale, artiste puis titre, année seule, ou artiste puis année de l'édition.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> <span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span> Ta règle donne l'ordre du tri « Rangement » de la Collection et la place exacte de chaque album sur son étagère. L'année originale vient du master Discogs ; l'édition peut être une réédition plus récente.</p>
       </div></details>
       <details><summary>Noms d'artistes</summary><div class="body">
         <p>Articles, noms de famille, cas particuliers : tu règles l'ordre artiste par artiste.</p>
         <ol><li>Dans Réglages &gt; Organisation, active « Ignorer les articles (The...) » ou « Trier par nom de famille ».</li><li>Avec le nom de famille, « Personnaliser le tri des artistes » corrige un cas isolé.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Ces réglages valent pour le meuble, la Collection et la Wantlist.</p>
+        <p class="tip"><strong>Astuce.</strong> Ces réglages valent pour tes étagères, la Collection et la Wantlist.</p>
       </div></details>
-      <details><summary>Supports et dossiers</summary><div class="body">
-        <p>Vinyles, CD et cassettes se rangent séparément ; les dossiers Discogs, au choix.</p>
-        <ol><li>Le guide de rangement compte chaque support à part : vinyles 12, 10 et 7 pouces, CD, cassettes.</li><li>Dans Réglages &gt; Rangement, active « Limiter au dossier Discogs » si tes dossiers correspondent à des meubles distincts.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> Par défaut, le guide de rangement compare avec toute ta collection, tous dossiers confondus.</p>
+      <details><summary>Supports et étagères<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>Chaque support a son étagère : le guide ne compare qu'aux albums de la même étagère.</p>
+        <ol><li>Vinyles 12, 10 et 7 pouces, CD et cassettes ont chacun leur étagère ; un album va sur celle de son support.</li><li>Dans Réglages &gt; Rangement &gt; « Mes étagères », crée tes étagères et tes lieux ; range ensuite un album depuis « Mon exemplaire » &gt; Rangement, ou plusieurs avec « Ranger sur… » en mode sélection.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Dans « Mes étagères », touche une étagère pour ouvrir la Collection dessus, ou « Ordonner » pour changer leur ordre. Les dossiers Discogs n'interviennent pas dans le rangement.</p>
+      </div></details>
+      <details><summary>Tes étagères et tes lieux<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
+        <p>Mets tes étagères dans l'ordre de ton rangement, et dans le bon lieu.</p>
+        <ol><li>Touche « Ordonner » puis fais glisser les étagères par leur poignée, dans l'ordre où elles se suivent chez toi : c'est l'ordre des sections du tri « Rangement ».</li><li>En mode « Ordonner », le bouton ⇄ d'une étagère que tu as créée la fait passer dans un autre lieu, avec ses albums.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> L'étagère par défaut de chaque support se renomme mais ne se supprime pas. Supprimer une étagère renvoie ses albums sur celle de leur support, dans le même lieu ; supprimer un lieu les renvoie dans le premier.</p>
       </div></details>
     </div>
     <div class="manual-group reveal"><h3>Alertes de prix</h3>
@@ -974,8 +1124,8 @@
       </div></details>
       <details><summary>Tags et dossiers</summary><div class="body">
         <p>Range ta collection à ta façon, et choisis où atterrissent les nouveaux albums.</p>
-        <ol><li>Dans Réglages &gt; Organisation, « Gestion des tags » : glisse ou maintiens un tag pour le renommer, le fusionner ou le supprimer.</li><li>« Gestion des dossiers » : touche un dossier pour en faire le dossier d'ajout par défaut.</li></ol>
-        <p class="tip"><strong>Astuce.</strong> « Toujours demander » te propose le dossier à chaque ajout.</p>
+        <ol><li>Dans Réglages &gt; Organisation, « Gestion des tags » : glisse ou maintiens un tag pour le renommer, le fusionner ou le supprimer.</li><li>« Gestion des dossiers » : touche un dossier pour y ranger tes nouveaux ajouts.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> Aucun dossier n'est demandé à l'ajout : tes albums vont dans ce dossier Discogs (Uncategorized par défaut).</p>
       </div></details>
       <details><summary>Exporter ta collection<span class="badge acc">Compte Discogs</span></summary><div class="body">
         <p>Toute ta collection dans un tableur, en version simple ou enrichie.</p>
@@ -983,7 +1133,7 @@
         <p class="tip"><strong>Astuce.</strong> <span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span> L'export CSV enrichi ajoute ce que tu notes dans « Mon exemplaire » : prix d'achat, états, tags, notes, histoire, suivi et écoutes.</p>
       </div></details>
       <details><summary>Synchronisation iCloud<span class="badge"><svg aria-hidden="true"><use href="#deluxe-disc"/></svg>Deluxe</span></summary><div class="body">
-        <p>Tes tags, notes, histoires et photos d'exemplaires, prix et états, écoutes, alertes, grades et préférences suivent ton compte sur tous tes appareils.</p>
+        <p>Tes tags, notes, histoires et photos d'exemplaires, prix et états, écoutes, alertes, étagères, grades et préférences suivent ton compte sur tous tes appareils.</p>
         <ol><li>Dans Réglages &gt; Synchronisation iCloud, active « Synchroniser avec iCloud ».</li></ol>
         <p class="tip"><strong>Astuce.</strong> Couper la synchro n'efface rien : à la réactivation, tout est fusionné. Elle est coupée pendant la démo.</p>
       </div></details>
@@ -991,6 +1141,11 @@
         <p>Emporte toute ta collection et ses pochettes, même sans réseau.</p>
         <ol><li>Dans Réglages &gt; Données hors ligne, touche « Télécharger toute ma collection ».</li><li>La « Synchro auto en Wi-Fi » s'active alors d'elle-même pour tenir ton archive à jour ; tu peux la couper sur la même page.</li></ol>
         <p class="tip"><strong>Astuce.</strong> Sans réseau, tes ajouts, retraits, notes et déplacements sont mis en attente, puis envoyés à Discogs au retour de la connexion. La synchro auto ne se lance jamais en 4G/5G, et au plus une fois toutes les 6 heures. Sans actualisation pendant 30 jours, l'archive est effacée de l'iPhone ; tes tags, notes et écoutes sont gardés.</p>
+      </div></details>
+      <details><summary>Connexion lente</summary><div class="body">
+        <p>Quand le réseau se traîne, l'app affiche d'abord ce qu'elle connaît déjà.</p>
+        <ol><li>Le bandeau « Connexion lente » apparaît : fiches et listes viennent de ton archive, sans attendre Discogs.</li><li>Tes changements partent dès que la connexion revient, comme hors ligne. Touche le bandeau pour en savoir plus.</li></ol>
+        <p class="tip"><strong>Astuce.</strong> La recherche Discogs est tentée quand même : aucune archive ne peut la remplacer.</p>
       </div></details>
       <details><summary>Apparence et couleurs</summary><div class="body">
         <p>Thème clair ou sombre, et palettes de couleurs pour toute l'app.</p>
@@ -1017,7 +1172,7 @@
       <a href="privacy.html">Politique de confidentialité</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation (EULA)</a>
       <a href="support.html">Assistance</a>
-      <a href="mailto:auralabs.apps@gmail.com">Contact</a>
+      <a href="mailto:app.spinfolio@gmail.com">Contact</a>
     </div>
     <p>Spinfolio utilise l'API publique de Discogs mais n'est ni affilié à ni approuvé par Discogs. Discogs est une marque de Zink Media, LLC. Apple Music est une marque d'Apple Inc.</p>
     <p>© 2026 Spinfolio. Tous droits réservés.</p>
@@ -1164,13 +1319,17 @@
 
   // Sélecteur de mode d'affichage
   function swapTo(container, id) {
-    container.querySelectorAll('img').forEach(function (img) { img.classList.toggle('on', img.dataset.id === id); });
+    container.querySelectorAll('[data-id]').forEach(function (el) { el.classList.toggle('on', el.dataset.id === id); });
   }
-  var modes = document.getElementById('modes');
-  document.querySelectorAll('.tabs button').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      swapTo(modes, btn.dataset.shot);
+  // Chaque groupe d'onglets pilote sa propre cible (data-target, « modes » par défaut) : les affichages de la
+  // Collection et les chapitres des Statistiques ne s'influencent pas.
+  document.querySelectorAll('.tabs').forEach(function (group) {
+    var target = document.getElementById(group.dataset.target || 'modes');
+    group.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        group.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+        swapTo(target, btn.dataset.shot);
+      });
     });
   });
 
