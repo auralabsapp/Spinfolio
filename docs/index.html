@@ -6,10 +6,50 @@
   <title>Spinfolio — Le carnet de collection des passionnés de vinyles, CD et cassettes</title>
   <meta name="description" content="Spinfolio : scanne, classe et retrouve chaque album de ta discothèque. Collection et wantlist synchronisées avec Discogs, quatre affichages, écoute sur platine, et Spinfolio Deluxe pour aller plus loin.">
   <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://spinfolioapp.com/">
+  <!-- Aperçu de partage (Facebook, Instagram, Messages, X) : adresses absolues, image 1200 x 630 générée par generate_partage.py -->
+  <meta property="og:site_name" content="Spinfolio">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spinfolioapp.com/">
   <meta property="og:title" content="Spinfolio — Ta discothèque, à portée de main">
   <meta property="og:description" content="Le carnet de collection des passionnés de vinyles, CD et cassettes, synchronisé avec Discogs.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/icone.png">
+  <meta property="og:image" content="https://spinfolioapp.com/assets/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Spinfolio, ta discothèque à portée de main : l'icône de l'app, une pochette et son vinyle sur une platine">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Données structurées : l'app (gratuite, achats intégrés) et l'éditeur, avec ses réseaux sociaux. Aucune note
+       ni nombre d'avis tant que l'app n'en a pas de réels sur l'App Store. Catégories App Store : Musique (pas de
+       valeur « Music » chez Google, d'où « Multimedia », la plus proche) puis Utilitaires. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://spinfolioapp.com/#organisation",
+        "name": "Spinfolio",
+        "url": "https://spinfolioapp.com/",
+        "logo": "https://spinfolioapp.com/favicon-192.png",
+        "email": "contact@spinfolioapp.com",
+        "sameAs": ["https://www.instagram.com/spinfolio.app/", "https://www.facebook.com/spinfolioapp"]
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Spinfolio",
+        "url": "https://spinfolioapp.com/",
+        "image": "https://spinfolioapp.com/assets/partage.jpg",
+        "description": "Le carnet de collection des passionnés de vinyles, CD et cassettes : scan de code-barres, collection et wantlist, écoutes sur platine, statistiques.",
+        "operatingSystem": "iOS",
+        "applicationCategory": ["MultimediaApplication", "UtilitiesApplication"],
+        "inLanguage": ["fr", "en"],
+        "publisher": { "@id": "https://spinfolioapp.com/#organisation" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="shortcut icon" href="favicon.ico">

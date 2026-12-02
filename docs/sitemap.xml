@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du site pour les moteurs de recherche. Mettre à jour « lastmod » quand le contenu d'une page change. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://spinfolioapp.com/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://spinfolioapp.com/support.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://spinfolioapp.com/privacy.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>
