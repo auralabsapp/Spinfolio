@@ -59,12 +59,31 @@ nav.top .wrap { display: flex; align-items: center; justify-content: space-betwe
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
 .brand:hover { text-decoration: none; }
 nav.top .side { display: flex; align-items: center; gap: 22px; font-size: .92rem; }
-nav.top .side > a:not(.btn) { color: var(--ink-2); }
-nav.top .side > a:not(.btn):hover { color: var(--ink); text-decoration: none; }
-nav.top .btn { padding: 9px 18px; font-size: .9rem; }
-nav.top .side a { white-space: nowrap; }
-/* En dessous de 640 px, seul le bouton App Store reste : les liens ne tiennent plus sur une ligne */
-@media (max-width: 640px) { nav.top .side > a:not(.btn) { display: none; } }
+nav.top .links { display: flex; align-items: center; gap: 22px; }
+nav.top .links a { color: var(--ink-2); white-space: nowrap; }
+nav.top .links a:hover { color: var(--ink); text-decoration: none; }
+nav.top .btn { padding: 9px 18px; font-size: .9rem; white-space: nowrap; }
+
+/* Menu des petits écrans : en dessous de 640 px, les liens ne tiennent plus sur une ligne ; un bouton à trois traits
+   les déroule sous la barre (comportement dans assets/site.js) */
+.menu-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.menu-toggle path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-toggle .i-close, nav.top.open .menu-toggle .i-open { display: none; }
+nav.top.open .menu-toggle .i-close { display: inline; }
+@media (max-width: 640px) {
+  nav.top .side { gap: 12px; }
+  nav.top .links { display: none; }
+  .menu-toggle { display: inline-flex; }
+  nav.top.open .links { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; padding: 6px 20px 14px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -20px rgba(0, 0, 0, .35); font-size: 1rem; }
+  nav.top.open .links a { display: block; padding: 12px 0; color: var(--ink); }
+  nav.top.open .links a + a { border-top: 1px solid var(--line); }
+}
+
+/* Bouton « retour en haut », visible après deux écrans de défilement (assets/site.js) */
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--accent); cursor: pointer; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .4); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+.to-top.visible { opacity: 1; visibility: visible; }
+.to-top path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .to-top { transition: none; } }
 
 main { padding: 56px 0 90px; }
 
@@ -139,6 +158,25 @@ footer p { max-width: 52em; margin: 8px auto 0; }
 .faq details[open] summary::after { content: "−"; }
 .faq .answer { margin-top: 10px; color: var(--ink-2); }
 .faq .answer > * + * { margin-top: .7em; }
+
+/* Mode d'emploi : une fiche dépliable par fonction, comme dans la section de l'accueil d'où il vient
+   (fiches produites par update_manual.py à partir du guide de l'app) */
+.manual { --gold-1: #FAC747; --gold-acc: #F2AD2E; }
+.manual .manual-group h2 { margin-bottom: .6em; }
+.manual details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; margin-top: 10px; }
+.manual details summary { cursor: pointer; list-style: none; padding: 16px 52px 16px 20px; font-weight: 600; position: relative; }
+.manual details summary::-webkit-details-marker { display: none; }
+.manual details summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.5rem; font-weight: 300; color: var(--accent); transition: transform .25s; }
+.manual details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.manual details .body { padding: 0 20px 20px; color: var(--ink-2); font-size: 1rem; }
+.manual details .body ol { margin: 10px 0 0 20px; padding-left: 0; }
+.manual details .body li { margin-bottom: 4px; }
+.manual details .body .tip { margin-top: 12px; background: var(--accent-soft); border-radius: 12px; padding: 10px 14px; color: var(--ink); font-size: .94rem; }
+/* Pastilles « Deluxe » (disque d'or, symbole #deluxe-disc de la page) et « Compte Discogs » */
+.manual .badge { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; margin-left: 8px; font-size: .64rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #4D2605; background: linear-gradient(135deg, var(--gold-1), var(--gold-acc)); padding: 3px 9px; border-radius: 99px; }
+.manual .badge svg { width: 1.2em; height: 1.2em; flex: none; fill: currentColor; }
+.manual .badge.acc { color: var(--ink-2); background: var(--surface-2); }
+@media (prefers-reduced-motion: reduce) { .manual details summary::after { transition: none; } }
 
 /* Articles liés et liste des guides */
 .related { margin-top: 64px; }
