@@ -62,7 +62,9 @@ nav.top .side { display: flex; align-items: center; gap: 22px; font-size: .92rem
 nav.top .side > a:not(.btn) { color: var(--ink-2); }
 nav.top .side > a:not(.btn):hover { color: var(--ink); text-decoration: none; }
 nav.top .btn { padding: 9px 18px; font-size: .9rem; }
-@media (max-width: 560px) { nav.top .side > a:not(.btn) { display: none; } }
+nav.top .side a { white-space: nowrap; }
+/* En dessous de 640 px, seul le bouton App Store reste : les liens ne tiennent plus sur une ligne */
+@media (max-width: 640px) { nav.top .side > a:not(.btn) { display: none; } }
 
 main { padding: 56px 0 90px; }
 

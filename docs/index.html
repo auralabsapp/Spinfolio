@@ -300,9 +300,9 @@
     .card p { color: var(--ink-2); font-size: .96rem; }
     .card .eyebrow { margin-bottom: 10px; }
 
-    /* « Des questions ? » : quatre questions de la FAQ, chacune menant à sa réponse complète */
-    .grid.faq-teaser { grid-template-columns: repeat(2, 1fr); }
-    @media (max-width: 640px) { .grid.faq-teaser { grid-template-columns: 1fr; } }
+    /* « Des questions ? » et « Guides du collectionneur » : quatre cartes chacun, menant à la FAQ ou aux guides */
+    .grid.faq-teaser, .grid.guides-teaser { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px) { .grid.faq-teaser, .grid.guides-teaser { grid-template-columns: 1fr; } }
     a.card { display: block; color: inherit; transition: border-color .2s; }
     a.card:hover { text-decoration: none; border-color: var(--accent); }
     a.card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: .94rem; color: var(--accent); }
@@ -898,6 +898,23 @@
       <a class="card reveal" href="faq/#arret-deluxe"><h3>Et si j'arrête Spinfolio Deluxe&nbsp;?</h3><p>Rien n'est effacé : tout ce que tu as noté reste lisible.</p><span class="more">Lire la réponse →</span></a>
     </div>
     <p class="faq-all reveal"><a class="btn" href="faq/">Toutes les questions</a></p>
+  </div>
+</section>
+
+<section class="block" id="guides">
+  <div class="wrap" style="max-width:980px">
+    <div class="head reveal">
+      <span class="eyebrow">Guides du collectionneur</span>
+      <h2>Mieux connaître ta collection.</h2>
+      <p class="lead">Faire l'inventaire, évaluer l'état d'un album, le ranger, estimer sa valeur : des guides pratiques, utiles avec ou sans app.</p>
+    </div>
+    <div class="grid guides-teaser">
+      <a class="card reveal" href="guides/cataloguer-ses-vinyles/"><h3>Comment cataloguer sa collection de vinyles</h3><p>Carnet, tableur ou app : quoi noter pour chaque album, et par où commencer.</p><span class="more">Lire le guide →</span></a>
+      <a class="card reveal" href="guides/etats-d-un-vinyle/"><h3>Les états d'un vinyle expliqués</h3><p>Mint, Near Mint, VG+… et une méthode simple pour évaluer tes albums.</p><span class="more">Lire le guide →</span></a>
+      <a class="card reveal" href="guides/ranger-ses-vinyles/"><h3>Comment ranger ses vinyles</h3><p>Par artiste, par genre ou par année, les cas difficiles et le bon stockage.</p><span class="more">Lire le guide →</span></a>
+      <a class="card reveal" href="guides/valeur-collection-vinyles/"><h3>Combien vaut ta collection de vinyles&nbsp;?</h3><p>Ce qui fait la valeur d'un album, et comment lire sa cote sans se tromper.</p><span class="more">Lire le guide →</span></a>
+    </div>
+    <p class="faq-all reveal"><a class="btn" href="guides/">Tous les guides</a></p>
   </div>
 </section>
 
