@@ -146,6 +146,10 @@ footer p { max-width: 52em; margin: 8px auto 0; }
 .cards a:hover { text-decoration: none; border-color: var(--accent); }
 .cards strong { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
 .cards span { display: block; margin-top: 8px; font-size: .92rem; color: var(--ink-2); }
+/* Dans un article (liste des guides) : sans le retrait, l'espacement et le soulignement des listes et liens du texte */
+.prose .cards { padding-left: 0; }
+.prose .cards li + li { margin-top: 0; }
+.prose .cards a { text-decoration: none; }
 
 /* Bandeau final d'invitation */
 .cta-band { margin-top: 64px; border-radius: 26px; padding: 40px 28px; text-align: center; background: var(--surface); border: 1px solid var(--line); }
