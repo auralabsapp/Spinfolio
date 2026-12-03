@@ -299,6 +299,14 @@
     .card h3 { font-family: var(--sans); font-size: 1.08rem; font-weight: 700; letter-spacing: 0; margin-bottom: 8px; }
     .card p { color: var(--ink-2); font-size: .96rem; }
     .card .eyebrow { margin-bottom: 10px; }
+
+    /* « Des questions ? » : quatre questions de la FAQ, chacune menant à sa réponse complète */
+    .grid.faq-teaser { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 640px) { .grid.faq-teaser { grid-template-columns: 1fr; } }
+    a.card { display: block; color: inherit; transition: border-color .2s; }
+    a.card:hover { text-decoration: none; border-color: var(--accent); }
+    a.card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: .94rem; color: var(--accent); }
+    .faq-all { text-align: center; margin-top: 36px; }
     .note { margin-top: 18px; font-size: .9rem; color: var(--ink-2); background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; }
 
     /* Premium : le téléphone reste en place, l'écran change pendant le défilement */
@@ -418,6 +426,7 @@
       <li><a href="#themes">Thèmes</a></li>
       <li><a href="#comparatif">Tarifs</a></li>
       <li><a href="#guide">Guide</a></li>
+      <li><a href="faq/">FAQ</a></li>
     </ul>
     <a class="btn" href="https://apps.apple.com">App Store</a>
   </div>
@@ -696,7 +705,7 @@
       <div class="card reveal"><span class="eyebrow">Accueil</span><h3>Ta collection te fait signe</h3><p>Chaque jour, un souvenir « Ce jour-là », un « Le savais-tu&nbsp;? » sur ta collection, tes derniers arrivages et le widget « Album du jour ».</p></div>
       <div class="card reveal"><span class="eyebrow">Affichage</span><h3>Liste, mosaïque, carrousel, bac</h3><p>Quatre affichages, huit tris, filtres et barre pour sauter à une lettre ou à une année.</p></div>
       <div class="card reveal"><span class="eyebrow">Classement</span><h3>Notes et dossiers</h3><p>Classe à ta façon, avec une note sur 5 étoiles et tes dossiers Discogs.</p></div>
-      <div class="card reveal"><span class="eyebrow">Valeur</span><h3>Prix d'achat, état et cote</h3><p>Note ce que tu as payé et l'état de chaque disque, et retrouve sa cote Discogs. Le suivi de la plus-value est réservé à Deluxe.</p></div>
+      <div class="card reveal"><span class="eyebrow">Valeur</span><h3>Cote de chaque album</h3><p>Retrouve la cote Discogs de tes exemplaires. La saisie du prix et de l'état, et le suivi de la plus-value, sont réservés à Deluxe.</p></div>
       <div class="card reveal"><span class="eyebrow">Platine</span><h3>Écoutes et Live Activity</h3><p>Enregistre chaque écoute et retrouve ton album en cours sur l'écran verrouillé.</p></div>
       <div class="card reveal"><span class="eyebrow">Apple Music</span><h3>Lecture depuis la fiche</h3><p>Titres en entier avec un abonnement actif, extrait de 30 secondes sinon.</p></div>
       <div class="card reveal"><span class="eyebrow">Hors ligne</span><h3>Toute ta collection, sans réseau</h3><p>Ta collection et ses pochettes restent consultables sans réseau, même dans une cave de disquaire. Tes changements partent vers Discogs au retour du réseau.</p></div>
@@ -845,7 +854,7 @@
           <tr><th scope="row">Recherche et scan d'un code-barres</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Fiches détaillées, plusieurs exemplaires</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Statistiques et estimation de la collection</th><td class="yes">✓</td><td class="yes">✓</td></tr>
-          <tr><th scope="row">Prix d'achat, état du disque et cote par exemplaire<small>Saisie dans l'app, import et envoi facultatifs vers les champs Discogs</small></th><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><th scope="row">Cote Discogs par exemplaire</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Écoutes sur platine, Live Activity, widget</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Lecture Apple Music<small>Extrait de 30 s sans abonnement Apple Music actif</small></th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Grades et badges</th><td class="yes">✓</td><td class="yes">✓</td></tr>
@@ -853,6 +862,7 @@
           <tr><th scope="row">Mode hors ligne<small>Collection et pochettes consultables sans réseau</small></th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr><th scope="row">Thème clair ou sombre, palette Signature</th><td class="yes">✓</td><td class="yes">✓</td></tr>
           <tr class="sep"><td colspan="3">Réservé à Spinfolio Deluxe</td></tr>
+          <tr><th scope="row">Prix d'achat et état de chaque exemplaire<small>Saisis dans l'app, ou repris des champs Discogs</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Suivi de plus-value<small>Ce que tu as payé face à la cote, par exemplaire et pour toute la collection</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Fiche perso de chaque exemplaire<small>Tags, notes, histoire, dédicace, prêts, entretien, jusqu'à 3 photos et statistiques de tes exemplaires</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
           <tr><th scope="row">Tes étagères et le guide de rangement<small>Tes lieux et tes étagères, la position de chaque album entre ses deux voisins, et le tri « Rangement »</small></th><td class="no">—</td><td class="yes gold">✓</td></tr>
@@ -871,6 +881,23 @@
       <div class="price"><h3>À vie</h3><div class="amt">49,99&nbsp;€</div><p>Un seul paiement, Spinfolio Deluxe pour toujours.</p></div>
     </div>
     <p class="fine">Les abonnements se renouvellent automatiquement, sauf résiliation au moins 24 h avant la fin de la période en cours, depuis les réglages de ton compte Apple. Prix TTC, susceptibles de varier selon le pays.</p>
+  </div>
+</section>
+
+<section class="block t-lilas" id="faq">
+  <div class="wrap" style="max-width:980px">
+    <div class="head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Des questions&nbsp;?</h2>
+      <p class="lead">Les réponses à ce qu'on nous demande le plus avant d'installer Spinfolio.</p>
+    </div>
+    <div class="grid faq-teaser">
+      <a class="card reveal" href="faq/#compte-discogs"><h3>Faut-il un compte Discogs&nbsp;?</h3><p>Oui, et il est gratuit. Sans compte, une collection de démo te permet de tout essayer.</p><span class="more">Lire la réponse →</span></a>
+      <a class="card reveal" href="faq/#gratuit"><h3>Spinfolio est-il gratuit&nbsp;?</h3><p>Oui, l'essentiel est gratuit, sans limite d'albums. Spinfolio Deluxe est en option.</p><span class="more">Lire la réponse →</span></a>
+      <a class="card reveal" href="faq/#hors-ligne"><h3>Fonctionne-t-il sans réseau&nbsp;?</h3><p>Oui : toute ta collection et ses pochettes restent consultables, gratuitement.</p><span class="more">Lire la réponse →</span></a>
+      <a class="card reveal" href="faq/#arret-deluxe"><h3>Et si j'arrête Spinfolio Deluxe&nbsp;?</h3><p>Rien n'est effacé : tout ce que tu as noté reste lisible.</p><span class="more">Lire la réponse →</span></a>
+    </div>
+    <p class="faq-all reveal"><a class="btn" href="faq/">Toutes les questions</a></p>
   </div>
 </section>
 

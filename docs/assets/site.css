@@ -130,7 +130,7 @@ footer p { max-width: 52em; margin: 8px auto 0; }
 /* Questions fréquentes : une question par <details> */
 .faq-group + .faq-group { margin-top: 2.4em; }
 .faq-group h2 { margin-bottom: .4em; }
-.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+.faq details { border-bottom: 1px solid var(--line); padding: 16px 0; scroll-margin-top: 72px; } /* sous le menu fixe, à l'ouverture par lien */
 .faq summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; flex: none; }
