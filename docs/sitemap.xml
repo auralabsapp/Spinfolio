@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Plan du site pour les moteurs de recherche. Mettre à jour « lastmod » quand le contenu d'une page change. -->
+<!-- Plan du site pour les moteurs de recherche. Pages tenues à la main : mettre à jour « lastmod » quand leur
+     contenu change. Pages de contenu (FAQ, guides) : ajoutées par docs/generate_pages.py, date de leur source. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://spinfolioapp.com/</loc>
@@ -12,5 +13,9 @@
   <url>
     <loc>https://spinfolioapp.com/privacy.html</loc>
     <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://spinfolioapp.com/faq/</loc>
+    <lastmod>2026-12-03</lastmod>
   </url>
 </urlset>

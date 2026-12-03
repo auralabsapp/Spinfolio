@@ -18,67 +18,13 @@
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/site.css">
   <style>
-    /* Mêmes jetons que index.html (repris de AppColors.swift / AppTheme.swift) : fond crème en clair,
-       anthracite en sombre, accent Signature. La page suit le réglage « Système » comme l'app. */
-    :root {
-      --bg: #F7F5F0;
-      --surface: #FFFFFF;
-      --surface-2: #EFECE6;
-      --ink: #1B1A1E;
-      --ink-2: #5E5B66;
-      --line: rgba(27, 26, 30, .10);
-      --a-light: #9E3DCF;
-      --a-dark: #C96BF7;
-      --accent: var(--a-light);
-      --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
-      --serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
-      --v1: color-mix(in srgb, var(--accent) 84%, #2a0d4a);
-      --v2: color-mix(in srgb, var(--accent) 60%, #2a0d4a);
-      --v3: color-mix(in srgb, var(--accent) 34%, #1f0840);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141316;
-        --surface: #1E1C22;
-        --surface-2: #26232C;
-        --ink: #F3F1F6;
-        --ink-2: #A9A5B3;
-        --line: rgba(255, 255, 255, .10);
-        --accent: var(--a-dark);
-      }
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Styles propres à cette page ; base commune (jetons, menu, pied de page) dans assets/site.css. */
+
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-    .narrow { width: min(760px, 100% - 40px); margin-inline: auto; }
-    h1, h2 { font-family: var(--serif); font-weight: 700; line-height: 1.12; letter-spacing: -.01em; }
-    h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
-    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+
     .btn { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; padding: 15px 28px; border-radius: 999px; background: var(--accent); color: #fff; box-shadow: 0 14px 34px -14px var(--accent); transition: transform .2s; }
-    .btn:hover { transform: translateY(-2px); text-decoration: none; }
-
-    /* Fond violet (en-tête et pied de page), comme les sections violettes du site */
-    .on-violet { --ink: #fff; --ink-2: rgba(255, 255, 255, .86); --line: rgba(255, 255, 255, .22); --accent: #EDC9FF; color: var(--ink); }
-    .g-orchid { background: radial-gradient(900px 600px at 88% 8%, rgba(236, 160, 255, .38), transparent 62%), radial-gradient(800px 600px at 4% 96%, rgba(120, 60, 210, .5), transparent 60%), linear-gradient(162deg, var(--v1) 0%, var(--v2) 52%, var(--v3) 100%); }
-    .g-aube { background: radial-gradient(800px 600px at 96% 4%, rgba(255, 190, 232, .32), transparent 60%), linear-gradient(48deg, var(--v3) 0%, var(--v2) 46%, var(--v1) 100%); }
-
-    /* Navigation (identique au site) */
-    nav.top { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
-    nav.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 1.25rem; color: var(--ink); }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .brand:hover { text-decoration: none; }
-    nav.top .side { display: flex; align-items: center; gap: 22px; font-size: .92rem; }
-    nav.top .side > a:not(.btn) { color: var(--ink-2); }
-    nav.top .side > a:not(.btn):hover { color: var(--ink); text-decoration: none; }
-    nav.top .btn { padding: 9px 18px; font-size: .9rem; }
-    @media (max-width: 560px) { nav.top .side > a:not(.btn) { display: none; } }
 
     /* En-tête de page */
     .page-head { padding: 64px 0 72px; text-align: center; }
@@ -91,7 +37,7 @@
     .tabs a:hover { background: #fff; color: #4A1D78; text-decoration: none; }
 
     /* Texte de la politique */
-    main { padding: 56px 0 90px; }
+
     .lang-block + .lang-block { margin-top: 70px; }
     .lang-block > .intro { font-size: 1.08rem; color: var(--ink-2); margin-bottom: 26px; }
     .lang-block > .eyebrow { margin-bottom: 8px; }
@@ -109,15 +55,12 @@
     .ticks li::after { content: ""; position: absolute; left: 5px; top: calc(.45em + 4px); width: 6px; height: 3px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
     .note { margin-top: 14px; font-size: .94rem; color: var(--ink); background: var(--accent-soft); border-radius: 14px; padding: 12px 16px; }
 
-    /* Pied de page (identique au site) */
-    footer { padding: 60px 0 70px; color: var(--ink-2); font-size: .9rem; text-align: center; }
-    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-bottom: 20px; }
-    footer p { max-width: 52em; margin: 8px auto 0; }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .btn { transition: none; }
     }
+
+  
   </style>
 </head>
 <body>
@@ -289,6 +232,7 @@
 <footer class="on-violet g-aube">
   <div class="wrap">
     <div class="links">
+      <a href="faq/">Questions fréquentes</a>
       <a href="privacy.html">Politique de confidentialité</a>
       <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d'utilisation (EULA)</a>
       <a href="support.html">Assistance</a>
