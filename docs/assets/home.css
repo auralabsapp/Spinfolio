@@ -350,7 +350,13 @@ a.card .more { display: inline-block; margin-top: 12px; font-weight: 600; font-s
 .price.free .ticks { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 32px; max-width: 860px; margin: 18px auto 0; text-align: left; font-size: .94rem; color: var(--ink-2); }
 /* Les trois offres Deluxe se partagent la largeur sous la carte « Gratuit » */
 .prices.plans { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.price .tag { white-space: nowrap; }
+/* « Le plus choisi » à l'accent du site, et non à l'or réservé à Deluxe, pour ne pas les confondre */
+.price .pill.tag { white-space: nowrap; background: var(--accent); color: var(--bg); }
+.price.best { border-color: var(--accent); box-shadow: 0 24px 60px -30px var(--accent); }
+/* Ligne « Deluxe » entre la carte gratuite et les trois offres, et disque d'or devant le nom de chaque offre */
+.plans-label { grid-column: 1 / -1; text-align: center; margin-top: 18px; }
+.plans-label p { margin-top: 10px; color: var(--ink-2); }
+.price h3 svg { width: 1.05em; height: 1.05em; fill: var(--gold-ink); vertical-align: -.15em; margin-right: 6px; }
 /* Comparatif détaillé, replié sous les tarifs */
 .compare-more { margin-top: 34px; }
 .compare-more summary { cursor: pointer; list-style: none; text-align: center; font-weight: 700; color: var(--accent); padding: 12px; }
